@@ -1,0 +1,6 @@
+{
+  "flare_roar": {
+    "subtitle": "subtitles.create_flares.flare_roar",
+    "sounds": ["create_flares:flare_roar"]
+  }
+}

@@ -9,7 +9,10 @@ import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
@@ -49,8 +52,8 @@ public class CreateFlares {
             .renderer(() -> FlareStackRenderer::new)
             .register();
 
-    //    public static final DeferredItem<BlockItem> FLARESTACK_ITEM = ITEMS.registerSimpleBlockItem("flarestack", FLARESTACK);
-
+    public static final RegistryEntry<SoundEvent, SoundEvent> FLARE_ROAR = REGISTRATE.simple("flare_roar", Registries.SOUND_EVENT,
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MODID, "flare_roar")));
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.

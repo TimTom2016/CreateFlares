@@ -3,8 +3,11 @@ package com.timtom2016.create_flares.content;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
+import com.timtom2016.create_flares.CreateFlares;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -48,8 +51,10 @@ public class FlareStackBlockEntity extends SmartBlockEntity {
     @Override
     public void tick() {
         super.tick();
-        if (level != null && level.isClientSide && isBurning())
+        if (level != null && level.isClientSide && isBurning()) {
             spawnParticles();
+            playSounds();
+        }
     }
 
     private void spawnParticles() {
@@ -74,5 +79,13 @@ public class FlareStackBlockEntity extends SmartBlockEntity {
                         0, 0.07, 0);
         }
     }
+
+    private void playSounds() {
+        RandomSource random = level.random;
+        if (random.nextInt(40) == 0) // about every 2 seconds
+            level.playLocalSound(worldPosition.above(), CreateFlares.FLARE_ROAR.get(), SoundSource.BLOCKS,
+                    0.5f + random.nextFloat(), random.nextFloat() * 0.7f + 0.6f, false);
+    }
+
 
 }

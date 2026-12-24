@@ -1,6 +1,5 @@
 {
   "itemGroup.create_flares": "Create: Flares",
   "block.create_flares.flarestack": "Flarestack",
-  "block.create_flares.example_block": "Example Block",
-  "item.create_flares.example_item": "Example Item"
+  "subtitles.create_flares.flare_roar": "Flarestack roars"
 }
