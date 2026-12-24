@@ -1,5 +1,8 @@
 {
   "itemGroup.create_flares": "Create: Flares",
   "block.create_flares.flarestack": "Flarestack",
-  "subtitles.create_flares.flare_roar": "Flarestack roars"
+  "subtitles.create_flares.flare_roar": "Flarestack roars",
+  "create_flares.denied_fluids.all": "All fluids",
+  "create_flares.denied_fluids.tag": "Not burnable tag",
+  "create_flares.denied_fluids.none": "None"
 }

@@ -1,27 +1,60 @@
 package com.timtom2016.create_flares;
 
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
+import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.TranslatableEnum;
+import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
+import java.util.Locale;
 
-// An example config class. This is not required, but it's a good idea to have one to keep your config organized.
-// Demonstrates how to use Neo's config APIs
+
 @EventBusSubscriber(modid = CreateFlares.MODID)
 public class Config {
-    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
+    private static final ModConfigSpec.Builder SERVER = new ModConfigSpec.Builder();
 
+    static {
+        SERVER.push("flarestack");
+    }
 
-    static final ModConfigSpec SPEC = BUILDER.build();
+    public static final ModConfigSpec.IntValue BURN_PER_TICK = SERVER.comment("Fluid burned per tick (mB)").defineInRange("burnPerTick", 50, 1, 1000);
 
+    public static final ModConfigSpec.IntValue TANK_CAPACITY = SERVER.comment("Tank size (mB)").defineInRange("tankCapacity", 5000, 1000, 100000);
+
+    public enum DeniedFluids implements TranslatableEnum {
+        ALL, TAG, NONE;
+
+        public @NotNull Component getTranslatedName() {
+            return Component.translatable("create_flares.denied_fluids." + name().toLowerCase(Locale.ROOT));
+        }
+    }
+
+    public static final ModConfigSpec.EnumValue<DeniedFluids> DENIED_FLUIDS = SERVER
+            .comment("Which fluids the flarestack refuses to burn",
+                    "ALL: refuses every fluid",
+                    "TAG: refuses fluids in the tag create_flares:not_burnable",
+                    "NONE: burns every fluid")
+            .defineEnum("deniedFluids", DeniedFluids.NONE);
+
+    static {
+        SERVER.pop();
+    }
+
+    static final ModConfigSpec SERVER_SPEC = SERVER.build();
+
+    private static final ModConfigSpec.Builder CLIENT = new ModConfigSpec.Builder();
+
+    public static final ModConfigSpec.BooleanValue SHOW_SMOKE = CLIENT
+            .comment("Show campfire smoke above burning flarestacks")
+            .define("showSmoke", true);
+    public static final ModConfigSpec.DoubleValue SOUND_VOLUME = CLIENT
+            .comment("Volume of the flarestack")
+            .defineInRange("soundVolume", 1.0, 0.0, 1.0);
+
+    static final ModConfigSpec CLIENT_SPEC = CLIENT.build();
 
 
     @SubscribeEvent

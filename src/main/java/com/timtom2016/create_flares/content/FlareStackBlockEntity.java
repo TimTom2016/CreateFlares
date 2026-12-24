@@ -3,7 +3,9 @@ package com.timtom2016.create_flares.content;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
+import com.timtom2016.create_flares.Config;
 import com.timtom2016.create_flares.CreateFlares;
+import com.timtom2016.create_flares.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -12,12 +14,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 import java.util.List;
 
 public class FlareStackBlockEntity extends SmartBlockEntity {
-    private static final int BURN_PER_TICK = 50;
     private static final int BURN_INTERVAL = 20;
     public SmartFluidTankBehaviour tank;
 
@@ -28,15 +30,25 @@ public class FlareStackBlockEntity extends SmartBlockEntity {
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-        tank = SmartFluidTankBehaviour.single(this, 5000).forbidExtraction();
+        tank = SmartFluidTankBehaviour.single(this, Config.TANK_CAPACITY.get()).forbidExtraction();
+        tank.getPrimaryHandler().setValidator(FlareStackBlockEntity::canBurn);
         behaviours.add(tank);
+    }
+
+    private static boolean canBurn(FluidStack stack) {
+        return switch (Config.DENIED_FLUIDS.get()) {
+            case ALL -> false;
+            case TAG -> !stack.is(ModTags.NOT_BURNABLE);
+            case NONE -> true;
+        };
     }
 
     @Override
     public void lazyTick() {
         super.lazyTick();
-        if (level != null && !level.isClientSide && isBurning())
-            tank.getPrimaryHandler().drain(BURN_PER_TICK * BURN_INTERVAL, IFluidHandler.FluidAction.EXECUTE);
+        if (level != null && !level.isClientSide && isBurning()) {
+            tank.getPrimaryHandler().drain(Config.BURN_PER_TICK.get() * BURN_INTERVAL, IFluidHandler.FluidAction.EXECUTE);
+        }
     }
 
     public boolean isBurning() {
@@ -71,7 +83,7 @@ public class FlareStackBlockEntity extends SmartBlockEntity {
                     0, 0.03125, 0);
         }
 
-        if (random.nextFloat() < 0.11f) {
+        if (Config.SHOW_SMOKE.get() && random.nextFloat() < 0.11f) {
             int count = random.nextInt(2) + 2;
             for (int i = 0; i < count; i++)
                 level.addAlwaysVisibleParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, true,
@@ -82,9 +94,10 @@ public class FlareStackBlockEntity extends SmartBlockEntity {
 
     private void playSounds() {
         RandomSource random = level.random;
-        if (random.nextInt(40) == 0) // about every 2 seconds
+        float volume = Config.SOUND_VOLUME.get().floatValue();
+        if (volume > 0 && random.nextInt(40) == 0)
             level.playLocalSound(worldPosition.above(), CreateFlares.FLARE_ROAR.get(), SoundSource.BLOCKS,
-                    0.5f + random.nextFloat(), random.nextFloat() * 0.7f + 0.6f, false);
+                    volume * (0.5f + random.nextFloat()), random.nextFloat() * 0.7f + 0.6f, false);
     }
 
 

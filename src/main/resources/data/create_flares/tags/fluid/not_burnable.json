@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#minecraft:water",
+    "create:potion",
+    "create:tea",
+    "create:honey",
+    "create:chocolate",
+    { "id": "#c:milk", "required": false }
+  ]
+}
