@@ -1,9 +1,7 @@
 package com.timtom2016.create_flares;
 
 import com.mojang.logging.LogUtils;
-import com.timtom2016.create_flares.content.FlareStackBlock;
-import com.timtom2016.create_flares.content.FlareStackBlockEntity;
-import com.timtom2016.create_flares.content.FlareStackRenderer;
+import com.timtom2016.create_flares.content.*;
 import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -50,6 +48,22 @@ public class CreateFlares {
             .blockEntity("flarestack", FlareStackBlockEntity::new)
             .validBlock(FLARESTACK)
             .renderer(() -> FlareStackRenderer::new)
+            .registerCapability(event -> event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CreateFlares.FLARESTACK_BE.get(),
+                    (be, side) -> side == Direction.DOWN ? be.tank.getCapability() : null))
+            .register();
+
+    public static final BlockEntry<FlusherBlock> FLUSHER = REGISTRATE.block("flusher", FlusherBlock::new)
+            .properties(p -> p.mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).noOcclusion()
+                    .lightLevel(state -> 15)) // glows like lava
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntityEntry<FlusherBlockEntity> FLUSHER_BE = REGISTRATE
+            .blockEntity("flusher", FlusherBlockEntity::new)
+            .validBlock(FLUSHER)
+            .registerCapability(event -> event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+                    CreateFlares.FLUSHER_BE.get(), (be, side) -> be.voidHandler))
             .register();
 
     public static final RegistryEntry<SoundEvent, SoundEvent> FLARE_ROAR = REGISTRATE.simple("flare_roar", Registries.SOUND_EVENT,
@@ -67,13 +81,6 @@ public class CreateFlares {
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.SERVER, Config.SERVER_SPEC);
         modContainer.registerConfig(ModConfig.Type.CLIENT, Config.CLIENT_SPEC);
-
-        modEventBus.addListener(CreateFlares::registerCapabilities);
-    }
-
-    private static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLARESTACK_BE.get(),
-                (be, side) -> side == Direction.DOWN ? be.tank.getCapability() : null);
     }
 
 //    private void commonSetup(final FMLCommonSetupEvent event) {
