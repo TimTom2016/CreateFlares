@@ -1,5 +1,6 @@
 {
   "itemGroup.create_flares": "Example Mod Tab",
+  "block.create_flares.flarestack": "Flarestack",
   "block.create_flares.example_block": "Example Block",
   "item.create_flares.example_item": "Example Item"
 }
