@@ -1,5 +1,6 @@
 {
   "variants": {
-    "": { "model": "create_flares:block/flusher" }
+    "axis=x": { "model": "create_flares:block/flusher" },
+    "axis=z": { "model": "create_flares:block/flusher", "y": 90 }
   }
 }

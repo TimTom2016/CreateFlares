@@ -1,26 +1,66 @@
 package com.timtom2016.create_flares.content;
 
 import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour;
+import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.timtom2016.create_flares.CreateFlares;
+import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 public class FlusherBlockEntity extends SmartBlockEntity {
 
     private static final float POP_CHANCE = 0.25f;
-    public final VoidItemHandler voidHandler = new VoidItemHandler(this::onItemVoided);
+    private final Map<Direction, VoidItemHandler> voidHandlers = new EnumMap<>(Direction.class);
+
+    static final int FALL_TIME = 8;  // ticks until the item hits the lava
+    static final int BURN_TIME = 36; // ticks until it is gone, including the fall
+    private static final int MAX_SHOWN = 8;
+
+    private record ItemToShow(ItemStack stack, Direction from) {
+    }
+
+    private final List<ItemToShow> itemsToShow = new ArrayList<>(); // server: waiting to be sent
+    final List<BurningItem> burningItems = new ArrayList<>();      // client: being drawn
+    private int nextSpot;
+
+    static class BurningItem {
+        final ItemStack stack;
+        final Direction from;
+        final double x, z;
+        final float angle;
+        int age;
+
+        BurningItem(ItemStack stack, Direction from, int spot, RandomSource random) {
+            this.stack = stack;
+            this.from = from;
+            double direction = spot * 2.4; // radians, spreads items that follow each other around the middle
+            x = 0.5 + Math.cos(direction) * 0.12;
+            z = 0.5 + Math.sin(direction) * 0.12;
+            angle = random.nextFloat() * 360;
+        }
+    }
 
     public FlusherBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -28,12 +68,102 @@ public class FlusherBlockEntity extends SmartBlockEntity {
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
-        behaviours.add(new DirectBeltInputBehaviour(this).allowingBeltFunnels());
+        behaviours.add(new DirectBeltInputBehaviour(this).allowingBeltFunnels()
+                .onlyInsertWhen(movement -> movement.getAxis().isVertical() || isOpenSide(movement))
+                .setInsertionHandler(this::insertFromBelt));
     }
 
-    private void onItemVoided() {
+    private ItemStack insertFromBelt(TransportedItemStack item, Direction movement, boolean simulate) {
+        Direction from = movement.getAxis().isVertical() ? Direction.UP : movement.getOpposite();
+        VoidItemHandler handler = getVoidHandler(from);
+        return handler == null ? item.stack : handler.insertItem(0, item.stack, simulate);
+    }
+
+    // Only from the top and over the lower walls
+    @Nullable
+    public VoidItemHandler getVoidHandler(@Nullable Direction side) {
+        Direction from = side == null ? Direction.UP : side;
+        if (from != Direction.UP && !isOpenSide(from))
+            return null;
+        return voidHandlers.computeIfAbsent(from, s -> new VoidItemHandler(stack -> onItemVoided(stack, s)));
+    }
+
+    @Override
+    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(tag, registries, clientPacket);
+        if (!clientPacket)
+            return;
+        tag.put("Burning", NBTHelper.writeCompoundList(itemsToShow, item -> {
+            CompoundTag itemTag = new CompoundTag();
+            itemTag.put("Item", item.stack.saveOptional(registries));
+            itemTag.putInt("From", item.from.get3DDataValue());
+            return itemTag;
+        }));
+        itemsToShow.clear();
+    }
+
+    @Override
+    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(tag, registries, clientPacket);
+        if (!clientPacket)
+            return;
+        NBTHelper.iterateCompoundList(tag.getList("Burning", Tag.TAG_COMPOUND), item -> {
+            if (burningItems.size() < MAX_SHOWN) {
+                burningItems.add(new BurningItem(ItemStack.parseOptional(registries, item.getCompound("Item")),
+                        Direction.from3DDataValue(item.getInt("From")), nextSpot++, RandomSource.create()));
+            }
+        });
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level == null || !level.isClientSide)
+            return;
+        burningItems.forEach(this::spawnBurnParticles);
+        burningItems.removeIf(item -> ++item.age >= BURN_TIME);
+    }
+
+    private void spawnBurnParticles(BurningItem item) {
+        RandomSource random = level.random;
+        double x = worldPosition.getX() + item.x;
+        double y = worldPosition.getY() + FlusherBlock.LAVA_HEIGHT + 0.05;
+        double z = worldPosition.getZ() + item.z;
+
+        if (item.age == FALL_TIME) {
+            for (int i = 0; i < 2; i++) {
+                level.addParticle(ParticleTypes.LAVA, x, y, z, 0, 0, 0);
+            }
+        }
+        if (item.age > FALL_TIME && random.nextInt(4) == 0) {
+            level.addParticle(ParticleTypes.SMALL_FLAME, x + (random.nextDouble() - 0.5) * 0.25, y,
+                    z + (random.nextDouble() - 0.5) * 0.25, 0, 0.01, 0);
+        }
+        if (item.age == BURN_TIME - 1) {
+            for (int i = 0; i < 3; i++)
+                level.addParticle(ParticleTypes.SMOKE, x + (random.nextDouble() - 0.5) * 0.15, y,
+                        z + (random.nextDouble() - 0.5) * 0.15, 0, 0.03, 0);
+        }
+    }
+
+    private boolean isOpenSide(Direction side) {
+        return side.getAxis() == getBlockState().getValue(FlusherBlock.AXIS);
+    }
+
+    @Override
+    public void setBlockState(BlockState state) {
+        super.setBlockState(state);
+        invalidateCapabilities();
+    }
+
+    private void onItemVoided(ItemStack stack, Direction from) {
         if (!(level instanceof ServerLevel serverLevel))
             return;
+        if (itemsToShow.size() < MAX_SHOWN) {
+            itemsToShow.add(new ItemToShow(stack.copyWithCount(1), from));
+            sendData();
+        }
+
         RandomSource random = serverLevel.random;
         if (random.nextFloat() >= POP_CHANCE)
             return;

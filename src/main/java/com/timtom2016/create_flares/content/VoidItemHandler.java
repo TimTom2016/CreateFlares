@@ -3,10 +3,12 @@ package com.timtom2016.create_flares.content;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
 
-public class VoidItemHandler implements IItemHandler {
-    private final Runnable onVoided;
+import java.util.function.Consumer;
 
-    public VoidItemHandler(Runnable onVoided) {
+public class VoidItemHandler implements IItemHandler {
+    private final Consumer<ItemStack> onVoided;
+
+    public VoidItemHandler(Consumer<ItemStack> onVoided) {
         this.onVoided = onVoided;
 
     }
@@ -24,7 +26,7 @@ public class VoidItemHandler implements IItemHandler {
     @Override
     public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
         if (!simulate && !stack.isEmpty())
-            onVoided.run();
+            onVoided.accept(stack);
         return ItemStack.EMPTY;
     }
 

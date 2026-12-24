@@ -5,12 +5,14 @@ import com.timtom2016.create_flares.CreateFlares;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -89,6 +91,20 @@ public class FlareStackBlock extends Block implements IBE<FlareStackBlockEntity>
         if (direction == otherHalf && !(neighborState.is(this) && neighborState.getValue(HALF) != state.getValue(HALF)))
             return Blocks.AIR.defaultBlockState();
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    // In creative or without a pickaxe, remove the lower half first, otherwise it still drops an item
+    @Override
+    public @NotNull BlockState playerWillDestroy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull Player player) {
+        if (!level.isClientSide && !isLower(state) && (player.isCreative() || !player.hasCorrectToolForDrops(state, level, pos))) {
+            BlockPos below = pos.below();
+            BlockState lower = level.getBlockState(below);
+            if (lower.is(this) && isLower(lower)) {
+                level.setBlock(below, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
+                level.levelEvent(player, LevelEvent.PARTICLES_DESTROY_BLOCK, below, Block.getId(lower));
+            }
+        }
+        return super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override

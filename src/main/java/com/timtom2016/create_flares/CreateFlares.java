@@ -39,7 +39,7 @@ public class CreateFlares {
 
     // noOcclusion: the model is not a full cube, so neighbouring faces must still render
     public static final BlockEntry<FlareStackBlock> FLARESTACK = REGISTRATE.block("flarestack", FlareStackBlock::new)
-            .properties(p -> p.mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).noOcclusion())
+            .properties(p -> p.mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops())
             .item()
             .build()
             .register();
@@ -53,8 +53,8 @@ public class CreateFlares {
             .register();
 
     public static final BlockEntry<FlusherBlock> FLUSHER = REGISTRATE.block("flusher", FlusherBlock::new)
-            .properties(p -> p.mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).noOcclusion()
-                    .lightLevel(state -> 15)) // glows like lava
+            .properties(p -> p.mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops()
+                    .lightLevel(state -> 15))
             .item()
             .build()
             .register();
@@ -62,8 +62,9 @@ public class CreateFlares {
     public static final BlockEntityEntry<FlusherBlockEntity> FLUSHER_BE = REGISTRATE
             .blockEntity("flusher", FlusherBlockEntity::new)
             .validBlock(FLUSHER)
+            .renderer(() -> FlusherRenderer::new)
             .registerCapability(event -> event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
-                    CreateFlares.FLUSHER_BE.get(), (be, side) -> be.voidHandler))
+                    CreateFlares.FLUSHER_BE.get(), FlusherBlockEntity::getVoidHandler))
             .register();
 
     public static final RegistryEntry<SoundEvent, SoundEvent> FLARE_ROAR = REGISTRATE.simple("flare_roar", Registries.SOUND_EVENT,
