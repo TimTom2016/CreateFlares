@@ -13,6 +13,7 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 @Mod(value = CreateFlares.MODID, dist = Dist.CLIENT)
 public class CreateFlaresClient {
     public CreateFlaresClient(IEventBus modEventBus, ModContainer container) {
+        FlaresPartialModels.init();
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         modEventBus.addListener(FMLClientSetupEvent.class, event -> PonderIndex.addPlugin(new FlaresPonderPlugin()));
     }

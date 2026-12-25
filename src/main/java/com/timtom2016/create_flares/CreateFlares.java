@@ -85,6 +85,18 @@ public class CreateFlares {
             .validBlock(REDSTONE_VALVE)
             .register();
 
+    public static final BlockEntry<GravityWellBlock> GRAVITY_WELL = REGISTRATE.block("gravity_well", GravityWellBlock::new)
+            .properties(p -> p.mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntityEntry<GravityWellBlockEntity> GRAVITY_WELL_BE = REGISTRATE
+            .blockEntity("gravity_well", GravityWellBlockEntity::new)
+            .validBlock(GRAVITY_WELL)
+            .renderer(() -> GravityWellRenderer::new)
+            .register();
+
     public static final RegistryEntry<SoundEvent, SoundEvent> FLARE_ROAR = REGISTRATE.simple("flare_roar", Registries.SOUND_EVENT,
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MODID, "flare_roar")));
 

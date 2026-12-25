@@ -3,6 +3,7 @@
   "block.create_flares.flarestack": "Flarestack",
   "block.create_flares.flusher": "Flusher",
   "block.create_flares.redstone_valve": "Redstone Valve",
+  "block.create_flares.gravity_well": "Gravity Well",
   "create_flares.flusher.animation": "Animation",
   "create_flares.flusher.animation.on": "On",
   "create_flares.flusher.animation.off": "Off",

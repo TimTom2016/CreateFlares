@@ -1,6 +1,7 @@
 {
   "values": [
     "create_flares:flarestack",
-    "create_flares:flusher"
+    "create_flares:flusher",
+    "create_flares:gravity_well"
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "parent": "block/block",
+  "loader": "neoforge:composite",
+  "children": {
+    "block": {
+      "parent": "create_flares:block/gravity_well"
+    },
+    "core": {
+      "parent": "create_flares:block/gravity_well_core",
+      "transform": {
+        "translation": [0.3, 0.8, 0.3],
+        "scale": 0.8,
+        "origin": "corner"
+      }
+    }
+  }
+}
