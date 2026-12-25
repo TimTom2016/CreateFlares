@@ -4,7 +4,10 @@ import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehavi
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
-import com.timtom2016.create_flares.CreateFlares;
+import com.simibubi.create.foundation.blockEntity.behaviour.CenteredSideValueBoxTransform;
+import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.INamedIconOptions;
+import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
+import com.simibubi.create.foundation.gui.AllIcons;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,6 +15,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -19,14 +23,14 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public class FlusherBlockEntity extends SmartBlockEntity {
@@ -41,9 +45,31 @@ public class FlusherBlockEntity extends SmartBlockEntity {
     private record ItemToShow(ItemStack stack, Direction from) {
     }
 
-    private final List<ItemToShow> itemsToShow = new ArrayList<>(); // server: waiting to be sent
-    final List<BurningItem> burningItems = new ArrayList<>();      // client: being drawn
+    private final List<ItemToShow> itemsToShow = new ArrayList<>();
+    final List<BurningItem> burningItems = new ArrayList<>();
     private int nextSpot;
+    private ScrollOptionBehaviour<AnimationMode> animation;
+
+    public enum AnimationMode implements INamedIconOptions {
+        ON(AllIcons.I_PLAY),
+        OFF(AllIcons.I_STOP);
+
+        private final AllIcons icon;
+
+        AnimationMode(AllIcons icon) {
+            this.icon = icon;
+        }
+
+        @Override
+        public AllIcons getIcon() {
+            return icon;
+        }
+
+        @Override
+        public String getTranslationKey() {
+            return "create_flares.flusher.animation." + name().toLowerCase(Locale.ROOT);
+        }
+    }
 
     static class BurningItem {
         final ItemStack stack;
@@ -55,7 +81,7 @@ public class FlusherBlockEntity extends SmartBlockEntity {
         BurningItem(ItemStack stack, Direction from, int spot, RandomSource random) {
             this.stack = stack;
             this.from = from;
-            double direction = spot * 2.4; // radians, spreads items that follow each other around the middle
+            double direction = spot * 2.4;
             x = 0.5 + Math.cos(direction) * 0.12;
             z = 0.5 + Math.sin(direction) * 0.12;
             angle = random.nextFloat() * 360;
@@ -71,6 +97,11 @@ public class FlusherBlockEntity extends SmartBlockEntity {
         behaviours.add(new DirectBeltInputBehaviour(this).allowingBeltFunnels()
                 .onlyInsertWhen(movement -> movement.getAxis().isVertical() || isOpenSide(movement))
                 .setInsertionHandler(this::insertFromBelt));
+
+        animation = new ScrollOptionBehaviour<>(AnimationMode.class,
+                Component.translatable("create_flares.flusher.animation"), this,
+                new CenteredSideValueBoxTransform((state, side) -> side.getAxis().isHorizontal() && !isOpenSide(side)));
+        behaviours.add(animation);
     }
 
     private ItemStack insertFromBelt(TransportedItemStack item, Direction movement, boolean simulate) {
@@ -150,8 +181,9 @@ public class FlusherBlockEntity extends SmartBlockEntity {
         return side.getAxis() == getBlockState().getValue(FlusherBlock.AXIS);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
-    public void setBlockState(BlockState state) {
+    public void setBlockState(@NotNull BlockState state) {
         super.setBlockState(state);
         invalidateCapabilities();
     }
@@ -159,7 +191,7 @@ public class FlusherBlockEntity extends SmartBlockEntity {
     private void onItemVoided(ItemStack stack, Direction from) {
         if (!(level instanceof ServerLevel serverLevel))
             return;
-        if (itemsToShow.size() < MAX_SHOWN) {
+        if (animation.get() == AnimationMode.ON && itemsToShow.size() < MAX_SHOWN) {
             itemsToShow.add(new ItemToShow(stack.copyWithCount(1), from));
             sendData();
         }
@@ -173,6 +205,5 @@ public class FlusherBlockEntity extends SmartBlockEntity {
         double z = worldPosition.getZ() + 0.5;
         serverLevel.playSound(null, x, y, z, SoundEvents.LAVA_POP, SoundSource.BLOCKS,
                 0.2f + random.nextFloat() * 0.2f, 0.9f + random.nextFloat() * 0.15f);
-        serverLevel.sendParticles(ParticleTypes.LAVA, x, y, z, 1, 0.2, 0, 0.2, 0);
     }
 }
