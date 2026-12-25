@@ -67,6 +67,17 @@ public class CreateFlares {
                     CreateFlares.FLUSHER_BE.get(), FlusherBlockEntity::getVoidHandler))
             .register();
 
+    public static final BlockEntry<RedstoneValveBlock> REDSTONE_VALVE = REGISTRATE.block("redstone_valve", RedstoneValveBlock::new)
+            .properties(p -> p.mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntityEntry<RedstoneValveBlockEntity> REDSTONE_VALVE_BE = REGISTRATE
+            .blockEntity("redstone_valve", RedstoneValveBlockEntity::new)
+            .validBlock(REDSTONE_VALVE)
+            .register();
+
     public static final RegistryEntry<SoundEvent, SoundEvent> FLARE_ROAR = REGISTRATE.simple("flare_roar", Registries.SOUND_EVENT,
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MODID, "flare_roar")));
 

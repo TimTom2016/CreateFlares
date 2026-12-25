@@ -1,0 +1,9 @@
+{
+	"parent": "create_flares:block/redstone_valve_open",
+	"transform": {
+		"rotation": {
+			"z": 90
+		},
+		"origin": "center"
+	}
+}

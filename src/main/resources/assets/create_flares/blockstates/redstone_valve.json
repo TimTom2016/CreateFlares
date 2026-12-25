@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=z,enabled=false,rolled=false": { "model": "create_flares:block/redstone_valve_closed" },
+    "axis=z,enabled=false,rolled=true": { "model": "create_flares:block/redstone_valve_closed_rolled" },
+    "axis=z,enabled=true,rolled=false": { "model": "create_flares:block/redstone_valve_open" },
+    "axis=z,enabled=true,rolled=true": { "model": "create_flares:block/redstone_valve_open_rolled" },
+    "axis=x,enabled=false,rolled=false": { "model": "create_flares:block/redstone_valve_closed", "y": 90 },
+    "axis=x,enabled=false,rolled=true": { "model": "create_flares:block/redstone_valve_closed_rolled", "y": 90 },
+    "axis=x,enabled=true,rolled=false": { "model": "create_flares:block/redstone_valve_open", "y": 90 },
+    "axis=x,enabled=true,rolled=true": { "model": "create_flares:block/redstone_valve_open_rolled", "y": 90 },
+    "axis=y,enabled=false,rolled=false": { "model": "create_flares:block/redstone_valve_closed", "x": 90 },
+    "axis=y,enabled=false,rolled=true": { "model": "create_flares:block/redstone_valve_closed", "x": 90, "y": 90 },
+    "axis=y,enabled=true,rolled=false": { "model": "create_flares:block/redstone_valve_open", "x": 90 },
+    "axis=y,enabled=true,rolled=true": { "model": "create_flares:block/redstone_valve_open", "x": 90, "y": 90 }
+  }
+}

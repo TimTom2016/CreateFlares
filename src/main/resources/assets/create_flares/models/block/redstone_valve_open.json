@@ -1,0 +1,7 @@
+{
+	"parent": "create_flares:block/redstone_valve_closed",
+	"textures": {
+		"dial": "create:block/valve_open",
+		"state": "create_flares:block/redstone_valve_open"
+	}
+}

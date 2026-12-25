@@ -1,0 +1,98 @@
+{
+	"parent": "block/block",
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"valve": "create:block/fluid_valve",
+		"dial": "create:block/valve_closed",
+		"state": "create_flares:block/redstone_valve_closed",
+		"particle": "create:block/copper_underside"
+	},
+	"elements": [
+		{
+			"name": "end_north",
+			"from": [3, 3, 0],
+			"to": [13, 13, 2],
+			"faces": {
+				"north": {"uv": [1.5, 9.5, 6.5, 14.5], "texture": "#valve", "cullface": "north"},
+				"east": {"uv": [8.5, 1.5, 7.5, 6.5], "texture": "#valve"},
+				"west": {"uv": [7.5, 1.5, 8.5, 6.5], "texture": "#valve"},
+				"up": {"uv": [7.5, 1.5, 8.5, 6.5], "rotation": 90, "texture": "#valve"},
+				"down": {"uv": [7.5, 1.5, 8.5, 6.5], "rotation": 270, "texture": "#valve"}
+			}
+		},
+		{
+			"name": "end_south",
+			"from": [3, 3, 14],
+			"to": [13, 13, 16],
+			"faces": {
+				"south": {"uv": [1.5, 9.5, 6.5, 14.5], "texture": "#valve", "cullface": "south"},
+				"east": {"uv": [7.5, 1.5, 8.5, 6.5], "texture": "#valve"},
+				"west": {"uv": [8.5, 1.5, 7.5, 6.5], "texture": "#valve"},
+				"up": {"uv": [7.5, 1.5, 8.5, 6.5], "rotation": 270, "texture": "#valve"},
+				"down": {"uv": [7.5, 1.5, 8.5, 6.5], "rotation": 90, "texture": "#valve"}
+			}
+		},
+		{
+			"name": "body",
+			"from": [2, 2, 2],
+			"to": [14, 14, 14],
+			"faces": {
+				"north": {"uv": [1, 9, 7, 15], "texture": "#valve"},
+				"east": {"uv": [1, 1, 7, 7], "texture": "#valve"},
+				"south": {"uv": [1, 9, 7, 15], "texture": "#valve"},
+				"west": {"uv": [1, 1, 7, 7], "texture": "#valve"},
+				"up": {"uv": [9, 1, 15, 7], "texture": "#valve"},
+				"down": {"uv": [9, 1, 15, 7], "texture": "#valve"}
+			}
+		},
+		{
+			"name": "dial",
+			"from": [3, 2, 2],
+			"to": [13, 14, 14],
+			"faces": {
+				"east": {"uv": [2, 2, 14, 14], "texture": "#dial"},
+				"west": {"uv": [2, 2, 14, 14], "texture": "#dial"}
+			}
+		},
+		{
+			"name": "pointer_east",
+			"from": [13.5, 4.5, 4.5],
+			"to": [13.5, 11.5, 11.5],
+			"faces": {
+				"east": {"uv": [8, 0, 15, 7], "texture": "#state"}
+			}
+		},
+		{
+			"name": "pointer_west",
+			"from": [2.5, 4.5, 4.5],
+			"to": [2.5, 11.5, 11.5],
+			"faces": {
+				"west": {"uv": [8, 0, 15, 7], "texture": "#state"}
+			}
+		},
+		{
+			"name": "contact_top",
+			"from": [5, 14, 5],
+			"to": [11, 14.5, 11],
+			"faces": {
+				"north": {"uv": [0, 0, 6, 0.5], "texture": "#state"},
+				"east": {"uv": [0, 0, 6, 0.5], "texture": "#state"},
+				"south": {"uv": [0, 0, 6, 0.5], "texture": "#state"},
+				"west": {"uv": [0, 0, 6, 0.5], "texture": "#state"},
+				"up": {"uv": [0, 0, 6, 6], "texture": "#state"}
+			}
+		},
+		{
+			"name": "contact_bottom",
+			"from": [5, 1.5, 5],
+			"to": [11, 2, 11],
+			"faces": {
+				"north": {"uv": [0, 0, 6, 0.5], "texture": "#state"},
+				"east": {"uv": [0, 0, 6, 0.5], "texture": "#state"},
+				"south": {"uv": [0, 0, 6, 0.5], "texture": "#state"},
+				"west": {"uv": [0, 0, 6, 0.5], "texture": "#state"},
+				"down": {"uv": [0, 0, 6, 6], "texture": "#state"}
+			}
+		}
+	]
+}

@@ -38,8 +38,8 @@ public class FlusherBlockEntity extends SmartBlockEntity {
     private static final float POP_CHANCE = 0.25f;
     private final Map<Direction, VoidItemHandler> voidHandlers = new EnumMap<>(Direction.class);
 
-    static final int FALL_TIME = 8;  // ticks until the item hits the lava
-    static final int BURN_TIME = 36; // ticks until it is gone, including the fall
+    static final int FALL_TIME = 8;
+    static final int BURN_TIME = 36;
     private static final int MAX_SHOWN = 8;
 
     private record ItemToShow(ItemStack stack, Direction from) {
