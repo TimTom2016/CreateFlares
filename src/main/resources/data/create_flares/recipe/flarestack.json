@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:blaze_burner"
+    },
+    "I": {
+      "item": "create:industrial_iron_block"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "pattern": [
+    "B",
+    "I",
+    "P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_flares:flarestack"
+  }
+}
