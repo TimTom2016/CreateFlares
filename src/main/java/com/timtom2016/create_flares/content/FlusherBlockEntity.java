@@ -139,11 +139,13 @@ public class FlusherBlockEntity extends SmartBlockEntity {
         if (!clientPacket)
             return;
         NBTHelper.iterateCompoundList(tag.getList("Burning", Tag.TAG_COMPOUND), item -> {
-            if (burningItems.size() < MAX_SHOWN) {
-                burningItems.add(new BurningItem(ItemStack.parseOptional(registries, item.getCompound("Item")),
-                        Direction.from3DDataValue(item.getInt("From")), nextSpot++, RandomSource.create()));
-            }
+            showBurning(ItemStack.parseOptional(registries, item.getCompound("Item")), Direction.from3DDataValue(item.getInt("From")));
         });
+    }
+
+    private void showBurning(ItemStack stack, Direction from) {
+        if (burningItems.size() < MAX_SHOWN)
+            burningItems.add(new BurningItem(stack, from, nextSpot++, RandomSource.create()));
     }
 
     @Override
@@ -189,6 +191,8 @@ public class FlusherBlockEntity extends SmartBlockEntity {
     }
 
     private void onItemVoided(ItemStack stack, Direction from) {
+        if (isVirtual())
+            showBurning(stack.copyWithCount(1), from);
         if (!(level instanceof ServerLevel serverLevel))
             return;
         if (animation.get() == AnimationMode.ON && itemsToShow.size() < MAX_SHOWN) {

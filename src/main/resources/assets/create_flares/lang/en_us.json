@@ -9,5 +9,21 @@
   "subtitles.create_flares.flare_roar": "Flarestack roars",
   "create_flares.denied_fluids.all": "All fluids",
   "create_flares.denied_fluids.tag": "Not burnable tag",
-  "create_flares.denied_fluids.none": "None"
+  "create_flares.denied_fluids.none": "None",
+
+  "create_flares.ponder.flarestack.header": "Burning Fluids using Flarestacks",
+  "create_flares.ponder.flarestack.text_1": "The Flarestack gets rid of fluids by burning them",
+  "create_flares.ponder.flarestack.text_2": "Fluids can only be pumped in from below",
+  "create_flares.ponder.flarestack.text_3": "It keeps burning as long as there is fluid in its tank",
+  "create_flares.ponder.flarestack.text_4": "Without new fluid, the fire goes out once the tank is empty",
+  "create_flares.ponder.flusher.header": "Destroying Items using Flushers",
+  "create_flares.ponder.flusher.text_1": "The Flusher destroys every item that gets into it",
+  "create_flares.ponder.flusher.text_2": "Items can be inserted from the top...",
+  "create_flares.ponder.flusher.text_3": "...or over the two lower walls, for example with a belt",
+  "create_flares.ponder.flusher.text_4": "The two higher walls and the bottom do not let items in",
+  "create_flares.ponder.flusher.text_5": "The animation of the burning items can be turned off on the higher walls",
+  "create_flares.ponder.redstone_valve.header": "Controlling Fluid flow using Redstone Valves",
+  "create_flares.ponder.redstone_valve.text_1": "Without a redstone signal, the Redstone Valve does not let any fluid through",
+  "create_flares.ponder.redstone_valve.text_2": "A redstone signal opens it",
+  "create_flares.ponder.redstone_valve.text_3": "When the signal is gone, it closes again"
 }

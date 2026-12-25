@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -48,8 +49,14 @@ public class CreateFlares {
             .blockEntity("flarestack", FlareStackBlockEntity::new)
             .validBlock(FLARESTACK)
             .renderer(() -> FlareStackRenderer::new)
-            .registerCapability(event -> event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CreateFlares.FLARESTACK_BE.get(),
-                    (be, side) -> side == Direction.DOWN ? be.tank.getCapability() : null))
+            .registerCapability(event -> {
+                event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CreateFlares.FLARESTACK_BE.get(),
+                        (be, side) -> side == null || side == Direction.DOWN ? be.tank.getCapability() : null);
+                event.registerBlock(Capabilities.FluidHandler.BLOCK,
+                        (level, pos, state, be, side) -> side == null && state.getValue(FlareStackBlock.HALF) == DoubleBlockHalf.UPPER
+                                ? level.getCapability(Capabilities.FluidHandler.BLOCK, pos.below(), null) : null,
+                        CreateFlares.FLARESTACK.get());
+            })
             .register();
 
     public static final BlockEntry<FlusherBlock> FLUSHER = REGISTRATE.block("flusher", FlusherBlock::new)

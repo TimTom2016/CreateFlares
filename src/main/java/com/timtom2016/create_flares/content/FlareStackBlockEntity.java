@@ -46,7 +46,7 @@ public class FlareStackBlockEntity extends SmartBlockEntity {
     @Override
     public void lazyTick() {
         super.lazyTick();
-        if (level != null && !level.isClientSide && isBurning()) {
+        if (level != null && (!level.isClientSide || isVirtual()) && isBurning()) {
             tank.getPrimaryHandler().drain(Config.BURN_PER_TICK.get() * BURN_INTERVAL, IFluidHandler.FluidAction.EXECUTE);
         }
     }
