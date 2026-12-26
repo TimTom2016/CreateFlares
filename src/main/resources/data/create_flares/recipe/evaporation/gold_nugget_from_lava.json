@@ -1,0 +1,22 @@
+{
+  "type": "create_flares:evaporation",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:lava",
+      "amount": 1000
+    },
+    {
+      "item": "minecraft:netherrack"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gold_nugget",
+      "count": 2,
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 600,
+  "heat_requirement": "heated"
+}

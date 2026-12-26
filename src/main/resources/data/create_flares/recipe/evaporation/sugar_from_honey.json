@@ -1,0 +1,17 @@
+{
+  "type": "create_flares:evaporation",
+  "ingredients": [
+    {
+      "type": "neoforge:tag",
+      "tag": "c:honey",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:sugar",
+      "count": 4
+    }
+  ],
+  "processing_time": 100
+}

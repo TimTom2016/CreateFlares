@@ -1,0 +1,17 @@
+{
+  "type": "create_flares:evaporation",
+  "ingredients": [
+    {
+      "type": "neoforge:tag",
+      "tag": "c:tea",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:milk",
+      "amount": 250
+    }
+  ],
+  "processing_time": 100
+}

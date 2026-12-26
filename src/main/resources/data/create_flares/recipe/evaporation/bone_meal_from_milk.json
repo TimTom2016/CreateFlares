@@ -1,0 +1,16 @@
+{
+  "type": "create_flares:evaporation",
+  "ingredients": [
+    {
+      "type": "neoforge:tag",
+      "tag": "c:milk",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:bone_meal"
+    }
+  ],
+  "processing_time": 100
+}

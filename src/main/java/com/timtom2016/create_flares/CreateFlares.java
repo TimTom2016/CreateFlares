@@ -1,6 +1,7 @@
 package com.timtom2016.create_flares;
 
 import com.mojang.logging.LogUtils;
+import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import com.timtom2016.create_flares.content.*;
 import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
@@ -12,6 +13,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.material.MapColor;
@@ -98,6 +101,30 @@ public class CreateFlares {
             .registerCapability(event -> event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
                     CreateFlares.GRAVITY_WELL_BE.get(), (be, side) -> be.getFluidHandler()))
             .register();
+
+    public static final BlockEntry<EvaporatorBlock> EVAPORATOR = REGISTRATE.block("evaporator", EvaporatorBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_ORANGE).strength(3.0f).sound(SoundType.COPPER).noOcclusion().requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntityEntry<EvaporatorBlockEntity> EVAPORATOR_BE = REGISTRATE
+            .blockEntity("evaporator", EvaporatorBlockEntity::new)
+            .validBlock(EVAPORATOR)
+            .renderer(() -> EvaporatorRenderer::new)
+            .registerCapability(event -> {
+                event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CreateFlares.EVAPORATOR_BE.get(),
+                        (be, side) -> be.getFluidHandler());
+                event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CreateFlares.EVAPORATOR_BE.get(),
+                        (be, side) -> be.getItemHandler());
+            })
+            .register();
+
+    public static final RegistryEntry<RecipeType<?>, RecipeType<EvaporationRecipe>> EVAPORATION = REGISTRATE.simple("evaporation", Registries.RECIPE_TYPE,
+            () -> RecipeType.simple(ResourceLocation.fromNamespaceAndPath(MODID, "evaporation")));
+
+    public static final RegistryEntry<RecipeSerializer<?>, StandardProcessingRecipe.Serializer<EvaporationRecipe>> EVAPORATION_SERIALIZER = REGISTRATE.simple("evaporation", Registries.RECIPE_SERIALIZER,
+            () -> new StandardProcessingRecipe.Serializer<>(EvaporationRecipe::new));
 
     public static final RegistryEntry<SoundEvent, SoundEvent> FLARE_ROAR = REGISTRATE.simple("flare_roar", Registries.SOUND_EVENT,
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MODID, "flare_roar")));

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "create_flares:block/evaporator"
+    },
+    "facing=east": {
+      "model": "create_flares:block/evaporator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "create_flares:block/evaporator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "create_flares:block/evaporator",
+      "y": 270
+    }
+  }
+}

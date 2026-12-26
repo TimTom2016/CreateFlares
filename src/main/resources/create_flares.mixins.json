@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.timtom2016.create_flares.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlazeBurnerBlockEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

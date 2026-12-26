@@ -70,6 +70,18 @@ public class Config {
         SERVER.pop();
     }
 
+    static {
+        SERVER.push("evaporator");
+    }
+
+    public static final ModConfigSpec.IntValue EVAPORATOR_PASSIVE_REDUCTION = SERVER.comment("How much shorter evaporating takes with passive heat (%)").defineInRange("passiveTimeReduction", 20, 0, 99);
+    public static final ModConfigSpec.IntValue EVAPORATOR_HEATED_REDUCTION = SERVER.comment("How much shorter evaporating takes when heated (%)").defineInRange("heatedTimeReduction", 50, 0, 99);
+    public static final ModConfigSpec.IntValue EVAPORATOR_SUPERHEATED_REDUCTION = SERVER.comment("How much shorter evaporating takes when super-heated (%)").defineInRange("superheatedTimeReduction", 75, 0, 99);
+
+    static {
+        SERVER.pop();
+    }
+
     static final ModConfigSpec SERVER_SPEC = SERVER.build();
 
     private static final ModConfigSpec.Builder CLIENT = new ModConfigSpec.Builder();

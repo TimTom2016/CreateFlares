@@ -1,0 +1,390 @@
+{
+  "parent": "block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "1": "create:block/item_drain_side",
+    "3": "create:block/pump",
+    "4": "create:block/copper_underside",
+    "5": "create_flares:block/gravity_well_top",
+    "6": "create:block/boiler_gauge",
+    "particle": "create:block/item_drain_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        13,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            3,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            0,
+            3,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            3,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#5"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#4",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        5,
+        2
+      ],
+      "to": [
+        2,
+        13,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            3,
+            14,
+            11
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            14,
+            11
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            2,
+            3,
+            14,
+            11
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            2,
+            3,
+            14,
+            11
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#3"
+        }
+      }
+    },
+    {
+      "name": "gauge_south_casing",
+      "from": [
+        3.4825,
+        1.9825,
+        16.0325
+      ],
+      "to": [
+        12.5175,
+        11.0175,
+        17.9175
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10.5,
+            8.5,
+            12,
+            15.5
+          ],
+          "texture": "#6"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            7.5,
+            7.5
+          ],
+          "texture": "#6"
+        },
+        "west": {
+          "uv": [
+            12,
+            8.5,
+            10.5,
+            15.5
+          ],
+          "texture": "#6"
+        },
+        "up": {
+          "uv": [
+            10,
+            8.5,
+            8.5,
+            15.5
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            8.5,
+            14,
+            15.5
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        }
+      }
+    },
+    {
+      "name": "gauge_north_casing",
+      "from": [
+        3.4825,
+        1.9825,
+        -1.9175
+      ],
+      "to": [
+        12.5175,
+        11.0175,
+        -0.0325
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.5,
+            7.5,
+            7.5
+          ],
+          "texture": "#6"
+        },
+        "east": {
+          "uv": [
+            12,
+            8.5,
+            10.5,
+            15.5
+          ],
+          "texture": "#6"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            8.5,
+            12,
+            15.5
+          ],
+          "texture": "#6"
+        },
+        "up": {
+          "uv": [
+            10,
+            8.5,
+            8.5,
+            15.5
+          ],
+          "rotation": 270,
+          "texture": "#6"
+        },
+        "down": {
+          "uv": [
+            12.5,
+            8.5,
+            14,
+            15.5
+          ],
+          "rotation": 270,
+          "texture": "#6"
+        }
+      }
+    },
+    {
+      "name": "gauge_south_interior",
+      "from": [
+        3.4825,
+        1.9825,
+        17.9175
+      ],
+      "to": [
+        12.5175,
+        11.0175,
+        17.3325
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            13.5,
+            8.5,
+            14,
+            15.5
+          ],
+          "texture": "#6"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            8.5,
+            7.5,
+            15.5
+          ],
+          "texture": "#6"
+        },
+        "west": {
+          "uv": [
+            14,
+            8.5,
+            13.5,
+            15.5
+          ],
+          "texture": "#6"
+        },
+        "up": {
+          "uv": [
+            14,
+            8.5,
+            13.5,
+            15.5
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        },
+        "down": {
+          "uv": [
+            13.5,
+            8.5,
+            14,
+            15.5
+          ],
+          "rotation": 90,
+          "texture": "#6"
+        }
+      }
+    },
+    {
+      "name": "gauge_north_interior",
+      "from": [
+        3.4825,
+        1.9825,
+        -1.3325
+      ],
+      "to": [
+        12.5175,
+        11.0175,
+        -1.9175
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            8.5,
+            7.5,
+            15.5
+          ],
+          "texture": "#6"
+        },
+        "east": {
+          "uv": [
+            14,
+            8.5,
+            13.5,
+            15.5
+          ],
+          "texture": "#6"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            8.5,
+            14,
+            15.5
+          ],
+          "texture": "#6"
+        },
+        "up": {
+          "uv": [
+            14,
+            8.5,
+            13.5,
+            15.5
+          ],
+          "rotation": 270,
+          "texture": "#6"
+        },
+        "down": {
+          "uv": [
+            13.5,
+            8.5,
+            14,
+            15.5
+          ],
+          "rotation": 270,
+          "texture": "#6"
+        }
+      }
+    }
+  ]
+}
