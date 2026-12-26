@@ -1,14 +1,17 @@
 package com.timtom2016.create_flares.content;
 
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
 import com.timtom2016.create_flares.Config;
 import com.timtom2016.create_flares.CreateFlares;
 import com.timtom2016.create_flares.ModTags;
+import net.createmod.catnip.lang.Lang;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -19,7 +22,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 import java.util.List;
 
-public class FlareStackBlockEntity extends SmartBlockEntity {
+public class FlareStackBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
     private static final int BURN_INTERVAL = 20;
     public SmartFluidTankBehaviour tank;
 
@@ -49,6 +52,17 @@ public class FlareStackBlockEntity extends SmartBlockEntity {
         if (level != null && (!level.isClientSide || isVirtual()) && isBurning()) {
             tank.getPrimaryHandler().drain(Config.BURN_PER_TICK.get() * BURN_INTERVAL, IFluidHandler.FluidAction.EXECUTE);
         }
+    }
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        containedFluidTooltip(tooltip, isPlayerSneaking, tank.getCapability());
+        if (isBurning())
+            Lang.builder(CreateFlares.MODID)
+                    .translate("goggles.burning", Config.BURN_PER_TICK.get())
+                    .style(ChatFormatting.GOLD)
+                    .forGoggles(tooltip, 1);
+        return true;
     }
 
     public boolean isBurning() {

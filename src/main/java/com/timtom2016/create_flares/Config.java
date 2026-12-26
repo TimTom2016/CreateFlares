@@ -43,6 +43,17 @@ public class Config {
         SERVER.pop();
     }
 
+    static {
+        SERVER.push("gravity_well");
+    }
+
+    public static final ModConfigSpec.IntValue GRAVITY_WELL_BUCKET_THRESHOLD = SERVER.comment("Buckets needed before the gravity well gives endless fluid").defineInRange("bucketThreshold", 10000, 1, 100000);
+    public static final ModConfigSpec.IntValue GRAVITY_WELL_OUTPUT_PER_TICK = SERVER.comment("Maximum fluid output per tick (mB)").defineInRange("outputPerTick", 1000, 1, 50000);
+
+    static {
+        SERVER.pop();
+    }
+
     static final ModConfigSpec SERVER_SPEC = SERVER.build();
 
     private static final ModConfigSpec.Builder CLIENT = new ModConfigSpec.Builder();

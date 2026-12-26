@@ -8,6 +8,7 @@
   "create_flares.flusher.animation.on": "On",
   "create_flares.flusher.animation.off": "Off",
   "subtitles.create_flares.flare_roar": "Flarestack roars",
+  "create_flares.goggles.burning": "Burning %s mB per tick",
   "create_flares.denied_fluids.all": "All fluids",
   "create_flares.denied_fluids.tag": "Not burnable tag",
   "create_flares.denied_fluids.none": "None",

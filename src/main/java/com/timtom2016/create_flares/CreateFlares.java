@@ -95,6 +95,8 @@ public class CreateFlares {
             .blockEntity("gravity_well", GravityWellBlockEntity::new)
             .validBlock(GRAVITY_WELL)
             .renderer(() -> GravityWellRenderer::new)
+            .registerCapability(event -> event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+                    CreateFlares.GRAVITY_WELL_BE.get(), (be, side) -> be.getFluidHandler()))
             .register();
 
     public static final RegistryEntry<SoundEvent, SoundEvent> FLARE_ROAR = REGISTRATE.simple("flare_roar", Registries.SOUND_EVENT,

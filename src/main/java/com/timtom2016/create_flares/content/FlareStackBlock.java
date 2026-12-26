@@ -1,5 +1,6 @@
 package com.timtom2016.create_flares.content;
 
+import com.simibubi.create.api.equipment.goggles.IProxyHoveringInformation;
 import com.simibubi.create.foundation.block.IBE;
 import com.timtom2016.create_flares.CreateFlares;
 import net.minecraft.core.BlockPos;
@@ -29,7 +30,7 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 
-public class FlareStackBlock extends Block implements IBE<FlareStackBlockEntity> {
+public class FlareStackBlock extends Block implements IBE<FlareStackBlockEntity>, IProxyHoveringInformation {
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     private static final VoxelShape SHAPE = Shapes.or(
             box(2, 0, 2, 14, 8, 14),    // base
@@ -110,6 +111,11 @@ public class FlareStackBlock extends Block implements IBE<FlareStackBlockEntity>
     @Override
     protected @NotNull RenderShape getRenderShape(@NotNull BlockState state) {
         return isLower(state) ? RenderShape.MODEL : RenderShape.INVISIBLE;
+    }
+
+    @Override
+    public BlockPos getInformationSource(Level level, BlockPos pos, BlockState state) {
+        return isLower(state) ? pos : pos.below();
     }
 
     @Override
