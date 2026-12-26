@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "#create:bottomless/deny",
+      "required": false
+    }
+  ]
+}

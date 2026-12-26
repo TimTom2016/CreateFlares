@@ -50,6 +50,22 @@ public class Config {
     public static final ModConfigSpec.IntValue GRAVITY_WELL_BUCKET_THRESHOLD = SERVER.comment("Buckets needed before the gravity well gives endless fluid").defineInRange("bucketThreshold", 10000, 1, 100000);
     public static final ModConfigSpec.IntValue GRAVITY_WELL_OUTPUT_PER_TICK = SERVER.comment("Maximum fluid output per tick (mB)").defineInRange("outputPerTick", 1000, 1, 50000);
 
+    public enum GravityWellFluidMode implements TranslatableEnum {
+        ALLOW_ALL, DENY_ALL, ALLOW_BY_TAG, DENY_BY_TAG;
+
+        public @NotNull Component getTranslatedName() {
+            return Component.translatable("create_flares.gravity_well_fluid_mode." + name().toLowerCase(Locale.ROOT));
+        }
+    }
+
+    public static final ModConfigSpec.EnumValue<GravityWellFluidMode> GRAVITY_WELL_FLUID_MODE = SERVER
+            .comment("Which fluids can be put into the gravity well",
+                    "ALLOW_ALL: every fluid",
+                    "DENY_ALL: no fluid",
+                    "ALLOW_BY_TAG: only fluids in the tag create_flares:gravity_well/allow",
+                    "DENY_BY_TAG: every fluid except those in the tag create_flares:gravity_well/deny")
+            .defineEnum("fluidMode", GravityWellFluidMode.ALLOW_BY_TAG);
+
     static {
         SERVER.pop();
     }

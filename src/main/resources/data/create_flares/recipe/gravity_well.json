@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": { "item": "create:industrial_iron_block" },
+    "O": { "item": "minecraft:crying_obsidian" },
+    "P": { "item": "create:fluid_pipe" },
+    "D": { "item": "create:item_drain" },
+    "M": { "item": "create:precision_mechanism" }
+  },
+  "pattern": [
+    "IOI",
+    "PDP",
+    " M "
+  ],
+  "result": { "count": 1, "id": "create_flares:gravity_well" }
+}

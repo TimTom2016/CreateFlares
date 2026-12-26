@@ -14,9 +14,9 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.util.Mth;
 
 public class GravityWellRenderer extends SafeBlockEntityRenderer<GravityWellBlockEntity> {
-    private static final float CORE_HEIGHT = 19.5f / 16;
+    static final float CORE_HEIGHT = 19.5f / 16;
     private static final float CORE_MIN_SCALE = 0.01f;
-    private static final float CORE_SCALE = 0.8f;
+    private static final float CORE_SCALE = 0.7f;
 
     private static final float FLUID_MIN = 2 / 16f;
     private static final float FLUID_MAX = 14 / 16f;
@@ -27,6 +27,10 @@ public class GravityWellRenderer extends SafeBlockEntityRenderer<GravityWellBloc
     public GravityWellRenderer(BlockEntityRendererProvider.Context context) {
     }
 
+    static float fluidTop(float fluidLevel) {
+        return Mth.lerp(fluidLevel, FLUID_LOWEST, FLUID_HIGHEST);
+    }
+
     @Override
     protected void renderSafe(GravityWellBlockEntity be, float partialTicks, PoseStack ms,
                               MultiBufferSource buffers, int light, int overlay) {
@@ -34,7 +38,7 @@ public class GravityWellRenderer extends SafeBlockEntityRenderer<GravityWellBloc
         if (tank.isEmpty(partialTicks))
             return;
         float fluidLevel = tank.getFluidLevel().getValue(partialTicks);
-        float top = Mth.lerp(fluidLevel, FLUID_LOWEST, FLUID_HIGHEST);
+        float top = fluidTop(fluidLevel);
         NeoForgeCatnipServices.FLUID_RENDERER.renderFluidBox(tank.getRenderedFluid(),
                 FLUID_MIN, FLUID_BOTTOM, FLUID_MIN, FLUID_MAX, top, FLUID_MAX, buffers, ms, light, false, false);
         float coreScale = Mth.lerp(fluidLevel, CORE_MIN_SCALE, CORE_SCALE);

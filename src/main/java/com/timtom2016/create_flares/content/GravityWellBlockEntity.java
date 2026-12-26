@@ -6,10 +6,15 @@ import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTank
 import com.simibubi.create.foundation.fluid.CombinedTankWrapper;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
 import com.timtom2016.create_flares.Config;
+import com.timtom2016.create_flares.ModTags;
+import net.createmod.catnip.platform.CatnipServices;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 import java.util.List;
@@ -19,6 +24,11 @@ public class GravityWellBlockEntity extends SmartBlockEntity {
     private SmartFluidTankBehaviour outputTank;
     private CombinedTankWrapper fluidHandler;
     private static final int REGENERATE_INTERVAL = 20;
+    private static final int PARTICLE_TIME = 16;
+
+    private boolean synced;
+    private int insertedTicks;
+    private int extractedTicks;
 
 
     public GravityWellBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -36,6 +46,7 @@ public class GravityWellBlockEntity extends SmartBlockEntity {
                 Config.GRAVITY_WELL_BUCKET_THRESHOLD.get() * 1000,
                 false
         ).forbidExtraction();
+        inputTank.getPrimaryHandler().setValidator(GravityWellBlockEntity::isAllowed);
         behaviours.add(inputTank);
         outputTank = new SmartFluidTankBehaviour(
                 SmartFluidTankBehaviour.OUTPUT,
@@ -50,6 +61,15 @@ public class GravityWellBlockEntity extends SmartBlockEntity {
                 inputTank.getCapability(),
                 outputTank.getCapability()
         );
+    }
+
+    private static boolean isAllowed(FluidStack stack) {
+        return switch (Config.GRAVITY_WELL_FLUID_MODE.get()) {
+            case ALLOW_ALL -> true;
+            case DENY_ALL -> false;
+            case ALLOW_BY_TAG -> stack.is(ModTags.GRAVITY_WELL_ALLOW);
+            case DENY_BY_TAG -> !stack.is(ModTags.GRAVITY_WELL_DENY);
+        };
     }
 
     public SmartFluidTankBehaviour.TankSegment getInputTank() {
@@ -71,6 +91,35 @@ public class GravityWellBlockEntity extends SmartBlockEntity {
             output.setFluid(input.getFluid().copyWithAmount(Config.GRAVITY_WELL_OUTPUT_PER_TICK.get() * REGENERATE_INTERVAL));
     }
 
+
+    @Override
+    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        int inputBefore = inputTank.getPrimaryHandler().getFluidAmount();
+        int outputBefore = outputTank.getPrimaryHandler().getFluidAmount();
+        super.read(tag, registries, clientPacket);
+        if (!clientPacket)
+            return;
+        if (synced && inputTank.getPrimaryHandler().getFluidAmount() > inputBefore)
+            insertedTicks = PARTICLE_TIME;
+        if (synced && outputTank.getPrimaryHandler().getFluidAmount() < outputBefore)
+            extractedTicks = PARTICLE_TIME;
+        synced = true;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level == null || !level.isClientSide)
+            return;
+        if (insertedTicks > 0) {
+            insertedTicks--;
+            GravityWellParticle.spawn(this, true);
+        }
+        if (extractedTicks > 0) {
+            extractedTicks--;
+            GravityWellParticle.spawn(this, false);
+        }
+    }
 
     @Override
     protected AABB createRenderBoundingBox() {

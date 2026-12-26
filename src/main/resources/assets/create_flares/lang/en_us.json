@@ -12,6 +12,10 @@
   "create_flares.denied_fluids.all": "All fluids",
   "create_flares.denied_fluids.tag": "Not burnable tag",
   "create_flares.denied_fluids.none": "None",
+  "create_flares.gravity_well_fluid_mode.allow_all": "Allow all",
+  "create_flares.gravity_well_fluid_mode.deny_all": "Deny all",
+  "create_flares.gravity_well_fluid_mode.allow_by_tag": "Allow by tag",
+  "create_flares.gravity_well_fluid_mode.deny_by_tag": "Deny by tag",
 
   "create_flares.ponder.flarestack.header": "Burning Fluids using Flarestacks",
   "create_flares.ponder.flarestack.text_1": "The Flarestack gets rid of fluids by burning them",
