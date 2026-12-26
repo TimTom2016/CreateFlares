@@ -1,6 +1,7 @@
 package com.timtom2016.create_flares.content;
 
-import net.minecraft.client.Camera;
+import net.createmod.catnip.levelWrappers.WrappedClientLevel;
+import net.createmod.ponder.api.level.PonderLevel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.ParticleStatus;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -57,16 +58,22 @@ public class GravityWellParticle extends TextureSheetParticle {
     static void spawn(GravityWellBlockEntity be, boolean towardsCore) {
         Minecraft mc = Minecraft.getInstance();
         FluidStack fluid = be.getInputTank().getRenderedFluid();
-        if (!(be.getLevel() instanceof ClientLevel level) || fluid.isEmpty() || mc.options.particles().get() == ParticleStatus.MINIMAL)
+        if (fluid.isEmpty() || mc.options.particles().get() == ParticleStatus.MINIMAL)
             return;
         BlockPos pos = be.getBlockPos();
-        Camera camera = mc.gameRenderer.getMainCamera();
-        if (!pos.closerToCenterThan(camera.getPosition(), VISIBLE_DISTANCE))
+        PonderLevel ponder = be.getLevel() instanceof PonderLevel p ? p : null;
+        if (ponder == null && !pos.closerToCenterThan(mc.gameRenderer.getMainCamera().getPosition(), VISIBLE_DISTANCE))
             return;
+        ClientLevel level = ponder == null ? mc.level : WrappedClientLevel.of(ponder);
         Vec3 center = Vec3.atLowerCornerWithOffset(pos, 0.5, GravityWellRenderer.CORE_HEIGHT, 0.5);
         double fluidHeight = pos.getY() + GravityWellRenderer.fluidTop(be.getInputTank().getFluidLevel().getValue());
-        for (int i = 0; i < PER_TICK; i++)
-            mc.particleEngine.add(new GravityWellParticle(level, center, fluidHeight, fluid, towardsCore));
+        for (int i = 0; i < PER_TICK; i++) {
+            GravityWellParticle particle = new GravityWellParticle(level, center, fluidHeight, fluid, towardsCore);
+            if (ponder == null)
+                mc.particleEngine.add(particle);
+            else
+                ponder.addParticle(particle);
+        }
     }
 
     @Override

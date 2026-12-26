@@ -9,6 +9,10 @@
   "create_flares.flusher.animation.off": "Off",
   "subtitles.create_flares.flare_roar": "Flarestack roars",
   "create_flares.goggles.burning": "Burning %s mB per tick",
+  "create_flares.goggles.gravity_well": "Gravity Well:",
+  "create_flares.goggles.gravity_well.filled": "%s / %s Buckets (%s%%)",
+  "create_flares.goggles.gravity_well.endless": "Endless supply",
+  "create_flares.goggles.gravity_well.output": "Up to %s mB per tick",
   "create_flares.denied_fluids.all": "All fluids",
   "create_flares.denied_fluids.tag": "Not burnable tag",
   "create_flares.denied_fluids.none": "None",
@@ -16,7 +20,6 @@
   "create_flares.gravity_well_fluid_mode.deny_all": "Deny all",
   "create_flares.gravity_well_fluid_mode.allow_by_tag": "Allow by tag",
   "create_flares.gravity_well_fluid_mode.deny_by_tag": "Deny by tag",
-
   "create_flares.ponder.flarestack.header": "Burning Fluids using Flarestacks",
   "create_flares.ponder.flarestack.text_1": "The Flarestack gets rid of fluids by burning them",
   "create_flares.ponder.flarestack.text_2": "Fluids can only be pumped in from below",
@@ -31,5 +34,14 @@
   "create_flares.ponder.redstone_valve.header": "Controlling Fluid flow using Redstone Valves",
   "create_flares.ponder.redstone_valve.text_1": "Without a redstone signal, the Redstone Valve does not let any fluid through",
   "create_flares.ponder.redstone_valve.text_2": "A redstone signal opens it",
-  "create_flares.ponder.redstone_valve.text_3": "When the signal is gone, it closes again"
+  "create_flares.ponder.redstone_valve.text_3": "When the signal is gone, it closes again",
+  "create_flares.ponder.gravity_well.header": "Create infinite Fluids using Gravity Wells",
+  "create_flares.ponder.gravity_well.text_1": "The Gravity Well turns a large amount of fluid into an endless supply",
+  "create_flares.ponder.gravity_well.text_2": "First, it has to be filled with a single type of fluid",
+  "create_flares.ponder.gravity_well.text_3": "The more fluid is inside, the bigger its core gets",
+  "create_flares.ponder.gravity_well.text_4": "Once %s Buckets are inside, the Gravity Well is full...",
+  "create_flares.ponder.gravity_well.text_5": "...and the fluid can be pumped out forever",
+  "create_flares.ponder.gravity_well.text_6": "The fluid inside can not be changed. To use another one, break the Gravity Well and place it again",
+  "create_flares.ponder.gravity_well.text_7": "Contraptions can move the Gravity Well, and all of its fluid stays inside",
+  "create_flares.ponder.gravity_well.text_8": "But if it is broken, all of the fluid is lost and it has to be filled again"
 }

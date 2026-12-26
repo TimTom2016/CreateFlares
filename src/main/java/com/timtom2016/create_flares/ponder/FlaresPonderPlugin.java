@@ -17,5 +17,6 @@ public class FlaresPonderPlugin implements PonderPlugin {
         helper.addStoryBoard(CreateFlares.FLARESTACK.getId(), "flarestack", FlaresPonderScenes::flarestack);
         helper.addStoryBoard(CreateFlares.FLUSHER.getId(), "flusher", FlaresPonderScenes::flusher);
         helper.addStoryBoard(CreateFlares.REDSTONE_VALVE.getId(), "redstone_valve", FlaresPonderScenes::redstoneValve);
+        helper.addStoryBoard(CreateFlares.GRAVITY_WELL.getId(), "gravity_well", FlaresPonderScenes::gravityWell);
     }
 }

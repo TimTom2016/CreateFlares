@@ -1,16 +1,20 @@
 package com.timtom2016.create_flares.content;
 
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
 import com.simibubi.create.foundation.fluid.CombinedTankWrapper;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
 import com.timtom2016.create_flares.Config;
+import com.timtom2016.create_flares.CreateFlares;
 import com.timtom2016.create_flares.ModTags;
 import net.createmod.catnip.platform.CatnipServices;
+import net.createmod.catnip.lang.Lang;
+import net.createmod.catnip.lang.LangNumberFormat;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -19,14 +23,15 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 import java.util.List;
 
-public class GravityWellBlockEntity extends SmartBlockEntity {
+public class GravityWellBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
     private SmartFluidTankBehaviour inputTank;
     private SmartFluidTankBehaviour outputTank;
     private CombinedTankWrapper fluidHandler;
     private static final int REGENERATE_INTERVAL = 20;
     private static final int PARTICLE_TIME = 16;
 
-    private boolean synced;
+    private int lastInput = -1;
+    private int lastOutput;
     private int insertedTicks;
     private int extractedTicks;
 
@@ -83,7 +88,7 @@ public class GravityWellBlockEntity extends SmartBlockEntity {
     @Override
     public void lazyTick() {
         super.lazyTick();
-        if (level == null || level.isClientSide)
+        if (level == null || level.isClientSide && !isVirtual())
             return;
         SmartFluidTank input = inputTank.getPrimaryHandler();
         SmartFluidTank output = outputTank.getPrimaryHandler();
@@ -93,32 +98,56 @@ public class GravityWellBlockEntity extends SmartBlockEntity {
 
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
-        int inputBefore = inputTank.getPrimaryHandler().getFluidAmount();
-        int outputBefore = outputTank.getPrimaryHandler().getFluidAmount();
-        super.read(tag, registries, clientPacket);
-        if (!clientPacket)
-            return;
-        if (synced && inputTank.getPrimaryHandler().getFluidAmount() > inputBefore)
-            insertedTicks = PARTICLE_TIME;
-        if (synced && outputTank.getPrimaryHandler().getFluidAmount() < outputBefore)
-            extractedTicks = PARTICLE_TIME;
-        synced = true;
-    }
-
-    @Override
     public void tick() {
         super.tick();
         if (level == null || !level.isClientSide)
             return;
-        if (insertedTicks > 0) {
-            insertedTicks--;
+        int input = inputTank.getPrimaryHandler().getFluidAmount();
+        int output = outputTank.getPrimaryHandler().getFluidAmount();
+        if (lastInput >= 0 && input > lastInput)
+            insertedTicks = PARTICLE_TIME;
+        if (output < lastOutput)
+            extractedTicks = PARTICLE_TIME;
+        lastInput = input;
+        lastOutput = output;
+
+        if (insertedTicks-- > 0)
             GravityWellParticle.spawn(this, true);
-        }
-        if (extractedTicks > 0) {
-            extractedTicks--;
+        if (extractedTicks-- > 0)
             GravityWellParticle.spawn(this, false);
+    }
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        SmartFluidTank input = inputTank.getPrimaryHandler();
+        Lang.builder(CreateFlares.MODID)
+                .translate("goggles.gravity_well")
+                .forGoggles(tooltip);
+        if (!input.isEmpty())
+            Lang.builder(CreateFlares.MODID)
+                    .add(input.getFluid().getHoverName())
+                    .style(ChatFormatting.GRAY)
+                    .forGoggles(tooltip, 1);
+
+        if (input.getSpace() == 0) {
+            Lang.builder(CreateFlares.MODID)
+                    .translate("goggles.gravity_well.endless")
+                    .style(ChatFormatting.AQUA)
+                    .forGoggles(tooltip, 1);
+            Lang.builder(CreateFlares.MODID)
+                    .translate("goggles.gravity_well.output", LangNumberFormat.format(Config.GRAVITY_WELL_OUTPUT_PER_TICK.get()))
+                    .style(ChatFormatting.GRAY)
+                    .forGoggles(tooltip, 1);
+            return true;
         }
+
+        long percent = input.getFluidAmount() * 100L / input.getCapacity();
+        Lang.builder(CreateFlares.MODID)
+                .translate("goggles.gravity_well.filled", LangNumberFormat.format(input.getFluidAmount() / 1000),
+                        LangNumberFormat.format(input.getCapacity() / 1000), percent)
+                .style(ChatFormatting.GOLD)
+                .forGoggles(tooltip, 1);
+        return true;
     }
 
     @Override

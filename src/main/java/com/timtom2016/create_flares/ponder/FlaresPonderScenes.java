@@ -1,20 +1,29 @@
 package com.timtom2016.create_flares.ponder;
 
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+import com.timtom2016.create_flares.Config;
+import com.timtom2016.create_flares.CreateFlares;
+import com.timtom2016.create_flares.content.GravityWellBlockEntity;
 import com.timtom2016.create_flares.content.RedstoneValveBlock;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.element.ElementLink;
 import net.createmod.ponder.api.element.EntityElement;
+import net.createmod.ponder.api.element.WorldSectionElement;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 public class FlaresPonderScenes {
     public static void flarestack(SceneBuilder builder, SceneBuildingUtil util) {
@@ -205,6 +214,135 @@ public class FlaresPonderScenes {
                 .attachKeyFrame()
                 .pointAt(util.vector().blockSurface(valve, Direction.UP));
         scene.idle(80);
+        scene.markAsFinished();
+    }
+
+    public static void gravityWell(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("gravity_well", "Creating endless Fluids using Gravity Wells");
+        scene.configureBasePlate(0, 0, 5);
+        scene.showBasePlate();
+
+        BlockPos well = util.grid().at(2, 1, 2);
+        BlockPos inputPump = util.grid().at(3, 1, 2);
+        BlockPos outputPump = util.grid().at(1, 1, 2);
+        Selection inputCogs = util.select().fromTo(3, 1, 3, 5, 1, 3);
+        Selection outputCogs = util.select().fromTo(1, 1, 3, 2, 1, 3);
+        int buckets = Config.GRAVITY_WELL_BUCKET_THRESHOLD.get();
+        int fillSteps = 40;
+        FluidStack lava = new FluidStack(Fluids.LAVA, Mth.positiveCeilDiv(buckets * 1000, fillSteps));
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(well), Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showText(70)
+                .text("The Gravity Well turns a large amount of fluid into an endless supply")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(well, Direction.WEST));
+        scene.idle(80);
+
+        scene.world().showSection(util.select().fromTo(4, 1, 2, 4, 2, 2), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(inputPump), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(inputCogs, Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(inputCogs, 64);
+        scene.world().setKineticSpeed(util.select().position(inputPump), -64);
+        scene.world().propagatePipeChange(inputPump);
+        scene.overlay().showText(70)
+                .text("First, it has to be filled with a single type of fluid")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(well, Direction.WEST));
+        for (int i = 0; i < fillSteps; i++) {
+            scene.world().modifyBlockEntity(well, GravityWellBlockEntity.class,
+                    be -> be.getFluidHandler().fill(lava, IFluidHandler.FluidAction.EXECUTE));
+            scene.idle(4);
+            if (i == 19)
+                scene.overlay().showText(70)
+                        .text("The more fluid is inside, the bigger its core gets")
+                        .attachKeyFrame()
+                        .placeNearTarget()
+                        .pointAt(util.vector().topOf(well).add(0, 0.25, 0));
+        }
+        scene.idle(10);
+
+        scene.overlay().showText(70)
+                .text("Once %s Buckets are inside, the Gravity Well is full...", buckets)
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(well, Direction.WEST));
+        scene.idle(80);
+
+        scene.world().showSection(util.select().fromTo(0, 1, 2, 0, 2, 2), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(outputPump), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(outputCogs, Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(outputCogs, 64);
+        scene.world().setKineticSpeed(util.select().position(outputPump), -64);
+        scene.world().propagatePipeChange(outputPump);
+        scene.overlay().showText(80)
+                .text("...and the fluid can be pumped out forever")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(outputPump, Direction.UP));
+        scene.idle(100);
+
+        scene.overlay().showText(90)
+                .text("The fluid inside can not be changed. To use another one, break the Gravity Well and place it again")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(well, Direction.WEST));
+        scene.idle(100);
+
+        scene.world().hideSection(util.select().fromTo(4, 1, 2, 4, 2, 2), Direction.UP);
+        scene.world().hideSection(util.select().fromTo(0, 1, 2, 0, 2, 2), Direction.UP);
+        scene.world().hideSection(util.select().position(inputPump), Direction.UP);
+        scene.world().hideSection(util.select().position(outputPump), Direction.UP);
+        scene.world().hideSection(inputCogs, Direction.UP);
+        scene.world().hideSection(outputCogs, Direction.UP);
+        scene.idle(20);
+
+        BlockPos movedPos = well.west(2);
+        Selection piston = util.select().fromTo(3, 4, 2, 3, 4, 4);
+        ElementLink<WorldSectionElement> pistonBody = scene.world().showIndependentSection(piston, Direction.DOWN);
+        ElementLink<WorldSectionElement> pistonRod = scene.world().showIndependentSection(util.select().fromTo(2, 5, 2, 4, 5, 2), Direction.DOWN);
+        ElementLink<WorldSectionElement> movedWell = scene.world().makeSectionIndependent(util.select().position(well));
+        scene.world().moveSection(pistonBody, new Vec3(0, -3, 0), 0);
+        scene.world().moveSection(pistonRod, new Vec3(1, -4, 0), 0);
+        scene.idle(20);
+        scene.overlay().showText(80)
+                .text("Contraptions can move the Gravity Well, and all of its fluid stays inside")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().centerOf(movedPos));
+        scene.idle(20);
+        scene.world().setKineticSpeed(piston, 32);
+        scene.world().moveSection(pistonRod, new Vec3(-2, 0, 0), 40);
+        scene.world().moveSection(movedWell, new Vec3(-2, 0, 0), 40);
+        scene.idle(40);
+        scene.world().setKineticSpeed(piston, 0);
+        scene.idle(35);
+
+        scene.overlay().showControls(util.vector().topOf(movedPos).add(0, 0.5, 0), Pointing.DOWN, 30)
+                .leftClick()
+                .withItem(new ItemStack(Items.IRON_PICKAXE));
+        scene.idle(35);
+        scene.world().setBlock(well, Blocks.AIR.defaultBlockState(), false);
+        scene.addInstruction(ponder -> ponder.getWorld().addBlockDestroyEffects(movedPos, CreateFlares.GRAVITY_WELL.getDefaultState()));
+        scene.world().createItemEntity(util.vector().centerOf(movedPos), util.vector().of(0, 0.15, 0), CreateFlares.GRAVITY_WELL.asStack());
+        scene.idle(5);
+        scene.overlay().showText(80)
+                .text("But if it is broken, all of the fluid is lost and it has to be filled again")
+                .colored(PonderPalette.RED)
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().centerOf(movedPos));
+        scene.idle(90);
         scene.markAsFinished();
     }
 }
