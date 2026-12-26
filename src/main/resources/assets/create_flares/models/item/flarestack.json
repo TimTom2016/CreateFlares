@@ -1,5 +1,29 @@
 {
-  "parent": "create_flares:block/flarestack",
+  "loader": "neoforge:composite",
+  "gui_light": "side",
+  "textures": { "particle": "create_flares:block/flarestack" },
+  "children": {
+    "flarestack": { "parent": "create_flares:block/flarestack" },
+    "blaze": {
+      "render_type": "minecraft:solid",
+      "textures": { "blaze": "create:block/blaze_inert" },
+      "elements": [
+        {
+          "from": [6.05, 26.55, 6.05],
+          "to": [9.95, 30.45, 9.95],
+          "neoforge_data": { "block_light": 15, "sky_light": 15 },
+          "faces": {
+            "north": { "uv": [6, 0, 12, 6], "texture": "#blaze" },
+            "east": { "uv": [0, 0, 6, 6], "texture": "#blaze" },
+            "south": { "uv": [0, 0, 6, 6], "texture": "#blaze" },
+            "west": { "uv": [0, 0, 6, 6], "texture": "#blaze" },
+            "up": { "uv": [0, 6, 6, 12], "texture": "#blaze" },
+            "down": { "uv": [6, 6, 12, 12], "texture": "#blaze" }
+          }
+        }
+      ]
+    }
+  },
   "display": {
     "gui": { "rotation": [30, 225, 0], "translation": [0, -2.75, 0], "scale": [0.4, 0.4, 0.4] },
     "ground": { "translation": [0, 1, 0], "scale": [0.25, 0.25, 0.25] },
