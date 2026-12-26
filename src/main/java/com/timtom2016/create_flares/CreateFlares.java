@@ -129,6 +129,18 @@ public class CreateFlares {
     public static final RegistryEntry<SoundEvent, SoundEvent> FLARE_ROAR = REGISTRATE.simple("flare_roar", Registries.SOUND_EVENT,
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MODID, "flare_roar")));
 
+    public static final RegistryEntry<SoundEvent, SoundEvent> EVAPORATOR_BUBBLE = REGISTRATE.simple("evaporator_bubble", Registries.SOUND_EVENT,
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MODID, "evaporator_bubble")));
+
+    public static final RegistryEntry<SoundEvent, SoundEvent> EVAPORATOR_FINISH = REGISTRATE.simple("evaporator_finish", Registries.SOUND_EVENT,
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MODID, "evaporator_finish")));
+
+    public static final RegistryEntry<SoundEvent, SoundEvent> GRAVITY_WELL_HUM = REGISTRATE.simple("gravity_well_hum", Registries.SOUND_EVENT,
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MODID, "gravity_well_hum")));
+
+    public static final RegistryEntry<SoundEvent, SoundEvent> GRAVITY_WELL_FULL = REGISTRATE.simple("gravity_well_full", Registries.SOUND_EVENT,
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MODID, "gravity_well_full")));
+
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public CreateFlares(IEventBus modEventBus, ModContainer modContainer) {

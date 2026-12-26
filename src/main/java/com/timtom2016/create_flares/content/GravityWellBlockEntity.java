@@ -15,6 +15,7 @@ import net.createmod.catnip.lang.LangNumberFormat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -29,11 +30,13 @@ public class GravityWellBlockEntity extends SmartBlockEntity implements IHaveGog
     private CombinedTankWrapper fluidHandler;
     private static final int REGENERATE_INTERVAL = 20;
     private static final int PARTICLE_TIME = 16;
+    private static final int HUM_INTERVAL = 100;
 
     private int lastInput = -1;
     private int lastOutput;
     private int insertedTicks;
     private int extractedTicks;
+    private int humCooldown;
 
 
     public GravityWellBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -108,13 +111,29 @@ public class GravityWellBlockEntity extends SmartBlockEntity implements IHaveGog
             insertedTicks = PARTICLE_TIME;
         if (output < lastOutput)
             extractedTicks = PARTICLE_TIME;
+        int capacity = inputTank.getPrimaryHandler().getCapacity();
+        if (lastInput >= 0 && lastInput < capacity && input == capacity)
+            level.playLocalSound(worldPosition, CreateFlares.GRAVITY_WELL_FULL.get(), SoundSource.BLOCKS, 1, 0.8f, false);
         lastInput = input;
         lastOutput = output;
+        tickHum();
 
         if (insertedTicks-- > 0)
             GravityWellParticle.spawn(this, true);
         if (extractedTicks-- > 0)
             GravityWellParticle.spawn(this, false);
+    }
+
+    private void tickHum() {
+        if (humCooldown > 0) {
+            humCooldown--;
+            return;
+        }
+        if (insertedTicks <= 0 && extractedTicks <= 0)
+            return;
+        humCooldown = HUM_INTERVAL;
+        level.playLocalSound(worldPosition, CreateFlares.GRAVITY_WELL_HUM.get(), SoundSource.BLOCKS,
+                0.5f, insertedTicks > 0 ? 0.8f : 1.2f, false);
     }
 
     @Override
@@ -143,8 +162,8 @@ public class GravityWellBlockEntity extends SmartBlockEntity implements IHaveGog
 
         long percent = input.getFluidAmount() * 100L / input.getCapacity();
         Lang.builder(CreateFlares.MODID)
-                .translate("goggles.gravity_well.filled", LangNumberFormat.format(input.getFluidAmount() / 1000),
-                        LangNumberFormat.format(input.getCapacity() / 1000), percent)
+                .translate("goggles.gravity_well.filled", LangNumberFormat.format((double) input.getFluidAmount() / 1000),
+                        LangNumberFormat.format((double) input.getCapacity() / 1000), percent)
                 .style(ChatFormatting.GOLD)
                 .forGoggles(tooltip, 1);
         return true;

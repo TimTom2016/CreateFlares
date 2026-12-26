@@ -20,6 +20,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -41,10 +42,11 @@ public class EvaporatorBlockEntity extends SmartBlockEntity implements IHaveGogg
     private static final int TANK_CAPACITY = 4000;
     private static final int PROCESS_INTERVAL = 5;
     private static final float STEAM_CHANCE = 0.5f;
+    private static final int BUBBLE_INTERVAL = 40;
     private static final float FLUID_LOWEST = 5.5f / 16;
     private static final float FLUID_HIGHEST = 12 / 16f;
-    private static final int CATALYST = 0;
-    private static final int RESULT = 1;
+    public static final int CATALYST = 0;
+    public static final int RESULT = 1;
 
     private final LerpedFloat gauge = LerpedFloat.linear();
     private final ItemStackHandler items = new ItemStackHandler(2) {
@@ -71,6 +73,7 @@ public class EvaporatorBlockEntity extends SmartBlockEntity implements IHaveGogg
     private ResourceLocation recipeId;
     private float progress;
     private int duration;
+    private int bubbleCooldown;
 
     public EvaporatorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -212,12 +215,25 @@ public class EvaporatorBlockEntity extends SmartBlockEntity implements IHaveGogg
 
         if (!recipe.getResultFluid().isEmpty())
             outputTank.getPrimaryHandler().fill(recipe.getResultFluid().copy(), FluidAction.EXECUTE);
+
+        level.playSound(null, worldPosition, CreateFlares.EVAPORATOR_FINISH.get(), SoundSource.BLOCKS,
+                0.15f, 1.3f + level.random.nextFloat() * 0.3f);
     }
 
     private void tickClient() {
         tickGauge();
         if (isWorking() && level.random.nextFloat() < STEAM_CHANCE)
             spawnSteam();
+        if (bubbleCooldown > 0)
+            bubbleCooldown--;
+        else if (isWorking())
+            playBubbles();
+    }
+
+    private void playBubbles() {
+        bubbleCooldown = BUBBLE_INTERVAL;
+        level.playLocalSound(worldPosition, CreateFlares.EVAPORATOR_BUBBLE.get(), SoundSource.BLOCKS,
+                0.5f, 0.9f + level.random.nextFloat() * 0.2f, false);
     }
 
     private void spawnSteam() {

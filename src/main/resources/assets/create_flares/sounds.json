@@ -1,6 +1,35 @@
 {
   "flare_roar": {
     "subtitle": "subtitles.create_flares.flare_roar",
-    "sounds": ["create_flares:flare_roar"]
+    "sounds": [
+      "create_flares:flare_roar"
+    ]
+  },
+  "evaporator_bubble": {
+    "subtitle": "subtitles.create_flares.evaporator_bubble",
+    "sounds": [
+      "minecraft:block/bubble_column/upwards_ambient1",
+      "minecraft:block/bubble_column/upwards_ambient3",
+      "minecraft:block/bubble_column/upwards_ambient4"
+    ]
+  },
+  "evaporator_finish": {
+    "subtitle": "subtitles.create_flares.evaporator_finish",
+    "sounds": [
+      "minecraft:random/fizz"
+    ]
+  },
+  "gravity_well_hum": {
+    "subtitle": "subtitles.create_flares.gravity_well_hum",
+    "sounds": [
+      "minecraft:block/respawn_anchor/ambient1",
+      "minecraft:block/respawn_anchor/ambient2"
+    ]
+  },
+  "gravity_well_full": {
+    "subtitle": "subtitles.create_flares.gravity_well_full",
+    "sounds": [
+      "minecraft:block/beacon/activate"
+    ]
   }
 }

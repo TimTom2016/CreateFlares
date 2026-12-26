@@ -17,6 +17,10 @@
   "create_flares.flusher.animation.on": "On",
   "create_flares.flusher.animation.off": "Off",
   "subtitles.create_flares.flare_roar": "Flarestack roars",
+  "subtitles.create_flares.evaporator_bubble": "Evaporator bubbles",
+  "subtitles.create_flares.evaporator_finish": "Evaporator hisses",
+  "subtitles.create_flares.gravity_well_hum": "Gravity Well hums",
+  "subtitles.create_flares.gravity_well_full": "Gravity Well activates",
   "create_flares.goggles.burning": "Burning %s mB per tick",
   "create_flares.goggles.evaporator": "Evaporator:",
   "create_flares.goggles.evaporator.fluid": " %s / %s mB",
@@ -55,5 +59,13 @@
   "create_flares.ponder.gravity_well.text_5": "...and the fluid can be pumped out forever",
   "create_flares.ponder.gravity_well.text_6": "The fluid inside can not be changed. To use another one, break the Gravity Well and place it again",
   "create_flares.ponder.gravity_well.text_7": "Contraptions can move the Gravity Well, and all of its fluid stays inside",
-  "create_flares.ponder.gravity_well.text_8": "But if it is broken, all of the fluid is lost and it has to be filled again"
+  "create_flares.ponder.gravity_well.text_8": "But if it is broken, all of the fluid is lost and it has to be filled again",
+  "create_flares.ponder.evaporator.header": "Boiling away Fluids using Evaporators",
+  "create_flares.ponder.evaporator.text_1": "The Evaporator boils fluids away and keeps what is left behind",
+  "create_flares.ponder.evaporator.text_2": "Fluids can be pumped in from any side",
+  "create_flares.ponder.evaporator.text_3": "After some time, the fluid turns into an item or another fluid",
+  "create_flares.ponder.evaporator.text_4": "The result can be taken out with funnels, pumps or by hand",
+  "create_flares.ponder.evaporator.text_5": "Heat from below makes it faster. Some fluids do not evaporate without it",
+  "create_flares.ponder.evaporator.text_6": "The gauge shows how hot it is",
+  "create_flares.ponder.evaporator.text_7": "Some recipes also need a catalyst, which gets used up"
 }

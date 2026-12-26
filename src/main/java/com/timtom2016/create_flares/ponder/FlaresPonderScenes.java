@@ -1,8 +1,12 @@
 package com.timtom2016.create_flares.ponder;
 
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import com.timtom2016.create_flares.Config;
 import com.timtom2016.create_flares.CreateFlares;
+import com.timtom2016.create_flares.content.EvaporatorBlockEntity;
 import com.timtom2016.create_flares.content.GravityWellBlockEntity;
 import com.timtom2016.create_flares.content.RedstoneValveBlock;
 import net.createmod.catnip.math.Pointing;
@@ -24,6 +28,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 
 public class FlaresPonderScenes {
     public static void flarestack(SceneBuilder builder, SceneBuildingUtil util) {
@@ -344,5 +349,126 @@ public class FlaresPonderScenes {
                 .pointAt(util.vector().centerOf(movedPos));
         scene.idle(90);
         scene.markAsFinished();
+    }
+
+    public static void evaporator(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("evaporator", "Boiling away Fluids using Evaporators");
+        scene.configureBasePlate(0, 0, 5);
+        scene.showBasePlate();
+
+        BlockPos evaporator = util.grid().at(2, 2, 2);
+        BlockPos below = evaporator.below();
+        BlockPos pump = util.grid().at(3, 2, 2);
+        BlockPos funnel = util.grid().at(1, 2, 2);
+        Selection cogs = util.select().fromTo(3, 2, 3, 5, 2, 3);
+        FluidStack water = new FluidStack(Fluids.WATER, 400);
+        ItemStack clay = new ItemStack(Items.CLAY_BALL);
+        ItemStack slime = new ItemStack(Items.SLIME_BALL);
+
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(below, evaporator), Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showText(70)
+                .text("The Evaporator boils fluids away and keeps what is left behind")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(evaporator, Direction.WEST));
+        scene.idle(80);
+
+        scene.world().showSection(util.select().fromTo(4, 1, 2, 4, 2, 2), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(pump), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(cogs, Direction.DOWN);
+        scene.idle(10);
+        scene.world().setKineticSpeed(cogs, 64);
+        scene.world().setKineticSpeed(util.select().position(pump), -64);
+        scene.world().propagatePipeChange(pump);
+        scene.overlay().showText(70)
+                .text("Fluids can be pumped in from any side")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(evaporator, Direction.WEST));
+        for (int i = 0; i < 10; i++) {
+            scene.world().modifyBlockEntity(evaporator, EvaporatorBlockEntity.class,
+                    be -> be.getFluidHandler().fill(water, IFluidHandler.FluidAction.EXECUTE));
+            scene.idle(5);
+        }
+        scene.world().modifyBlockEntityNBT(util.select().position(evaporator), EvaporatorBlockEntity.class,
+                nbt -> nbt.putInt("Duration", 200));
+        scene.idle(30);
+
+        scene.overlay().showText(70)
+                .text("After some time, the fluid turns into an item or another fluid")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().topOf(evaporator));
+        scene.idle(30);
+        setEvaporatorItem(scene, evaporator, EvaporatorBlockEntity.RESULT, clay);
+        scene.idle(50);
+
+        scene.world().showSection(util.select().position(funnel), Direction.EAST);
+        scene.idle(15);
+        setEvaporatorItem(scene, evaporator, EvaporatorBlockEntity.RESULT, ItemStack.EMPTY);
+        ElementLink<EntityElement> clayItem = scene.world()
+                .createItemEntity(util.vector().centerOf(funnel).subtract(0, 0.45, 0), Vec3.ZERO, clay);
+        scene.overlay().showText(70)
+                .text("The result can be taken out with funnels, pumps or by hand")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(funnel, Direction.WEST));
+        scene.idle(80);
+
+        scene.world().modifyEntity(clayItem, Entity::discard);
+        scene.world().hideSection(util.select().position(below), Direction.NORTH);
+        scene.idle(20);
+        scene.world().setBlock(below, AllBlocks.BLAZE_BURNER.getDefaultState().setValue(BlazeBurnerBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.KINDLED), false);
+        scene.world().showSection(util.select().position(below), Direction.SOUTH);
+        scene.idle(20);
+        scene.overlay().showText(80)
+                .text("Heat from below makes it faster. Some fluids do not evaporate without it")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(below, Direction.WEST));
+        scene.idle(90);
+
+        scene.overlay().showControls(util.vector().blockSurface(below, Direction.NORTH), Pointing.RIGHT, 30)
+                .rightClick()
+                .withItem(AllItems.BLAZE_CAKE.asStack());
+        scene.idle(10);
+        scene.world().modifyBlock(below, state -> state.setValue(BlazeBurnerBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.SEETHING), false);
+        scene.idle(10);
+        scene.overlay().showText(70)
+                .text("The gauge shows how hot it is")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(evaporator, Direction.NORTH));
+        scene.idle(80);
+
+        scene.overlay().showControls(util.vector().topOf(evaporator), Pointing.DOWN, 40)
+                .rightClick()
+                .withItem(new ItemStack(Items.KELP));
+        scene.idle(10);
+        setEvaporatorItem(scene, evaporator, EvaporatorBlockEntity.CATALYST, new ItemStack(Items.KELP));
+        scene.idle(35);
+        scene.overlay().showText(80)
+                .text("Some recipes also need a catalyst, which gets used up")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().topOf(evaporator));
+        scene.idle(40);
+        setEvaporatorItem(scene, evaporator, EvaporatorBlockEntity.CATALYST, ItemStack.EMPTY);
+        setEvaporatorItem(scene, evaporator, EvaporatorBlockEntity.RESULT, slime);
+        scene.idle(20);
+        setEvaporatorItem(scene, evaporator, EvaporatorBlockEntity.RESULT, ItemStack.EMPTY);
+        scene.world().createItemEntity(util.vector().centerOf(funnel).subtract(0, 0.45, 0), Vec3.ZERO, slime);
+        scene.idle(30);
+        scene.markAsFinished();
+    }
+
+    private static void setEvaporatorItem(CreateSceneBuilder scene, BlockPos evaporator, int slot, ItemStack stack) {
+        scene.world().modifyBlockEntity(evaporator, EvaporatorBlockEntity.class,
+                be -> ((ItemStackHandler) be.getItemHandler()).setStackInSlot(slot, stack.copy()));
     }
 }
