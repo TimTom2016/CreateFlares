@@ -5,6 +5,8 @@
   "block.create_flares.redstone_valve": "Redstone Valve",
   "block.create_flares.gravity_well": "Gravity Well",
   "block.create_flares.evaporator": "Evaporator",
+  "block.create_flares.residue_tray": "Residue Tray",
+  "item.create_flares.ash": "Ash",
   "create_flares.recipe.evaporation": "Evaporation",
   "create_flares.recipe.evaporation.time": "%ss",
   "create_flares.recipe.evaporation.time_reduced": "%ss (-%s%%)",
@@ -64,5 +66,12 @@
   "create_flares.ponder.evaporator.text_4": "The result can be taken out with funnels, pumps or by hand",
   "create_flares.ponder.evaporator.text_5": "Heat from below makes it faster. Some fluids do not evaporate without it",
   "create_flares.ponder.evaporator.text_6": "The gauge shows how hot it is",
-  "create_flares.ponder.evaporator.text_7": "Some recipes also need a catalyst, which gets used up"
+  "create_flares.ponder.evaporator.text_7": "Some recipes also need a catalyst, which gets used up",
+  "create_flares.ponder.residue_tray.header": "Collecting Ash using Residue Trays",
+  "create_flares.ponder.residue_tray.text_1": "The Residue Tray collects the ash of burned items",
+  "create_flares.ponder.residue_tray.text_2": "It only works directly below a Flusher",
+  "create_flares.ponder.residue_tray.text_3": "Every item that is burned has a chance to leave some ash behind",
+  "create_flares.ponder.residue_tray.text_4": "The ash can be taken out with funnels...",
+  "create_flares.ponder.residue_tray.text_5": "...or with an empty hand",
+  "create_flares.ponder.residue_tray.text_6": "When the tray is full, any new ash is lost"
 }

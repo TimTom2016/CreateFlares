@@ -1,0 +1,19 @@
+{
+  "textures": {
+    "ash": "minecraft:block/gray_concrete_powder",
+    "particle": "#ash"
+  },
+  "elements": [
+    {
+      "from": [6, 6, 6],
+      "to": [10, 8, 10],
+      "faces": {
+        "up": { "texture": "#ash" },
+        "north": { "texture": "#ash" },
+        "south": { "texture": "#ash" },
+        "east": { "texture": "#ash" },
+        "west": { "texture": "#ash" }
+      }
+    }
+  ]
+}

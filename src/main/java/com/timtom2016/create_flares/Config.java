@@ -82,6 +82,16 @@ public class Config {
         SERVER.pop();
     }
 
+    static {
+        SERVER.push("residue_tray");
+    }
+
+    public static final ModConfigSpec.IntValue RESIDUE_CHANCE = SERVER.comment("Chance that a burned item leaves residue, rolled for every item in a stack (%)").defineInRange("residueChance", 5, 0, 100);
+
+    static {
+        SERVER.pop();
+    }
+
     static final ModConfigSpec SERVER_SPEC = SERVER.build();
 
     private static final ModConfigSpec.Builder CLIENT = new ModConfigSpec.Builder();

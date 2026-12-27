@@ -467,6 +467,82 @@ public class FlaresPonderScenes {
         scene.markAsFinished();
     }
 
+    public static void residueTray(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("residue_tray", "Collecting Ash using Residue Trays");
+        scene.configureBasePlate(0, 0, 5);
+        scene.showBasePlate();
+
+        BlockPos tray = util.grid().at(2, 1, 2);
+        BlockPos flusher = tray.above();
+        BlockPos funnel = tray.west();
+        ItemStack cobblestone = new ItemStack(Items.COBBLESTONE);
+        ItemStack rottenFlesh = new ItemStack(Items.ROTTEN_FLESH);
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(tray), Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showText(70)
+                .text("The Residue Tray collects the ash of burned items")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(tray, Direction.WEST));
+        scene.idle(80);
+
+        scene.world().showSection(util.select().position(flusher), Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showText(70)
+                .text("It only works directly below a Flusher")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(flusher, Direction.WEST));
+        scene.idle(80);
+
+        scene.overlay().showText(90)
+                .text("Every item that is burned has a chance to leave some ash behind")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().topOf(flusher));
+        scene.idle(10);
+        for (int i = 0; i < 4; i++) {
+            ItemStack stack = i % 2 == 0 ? cobblestone : rottenFlesh;
+            ElementLink<EntityElement> item = scene.world()
+                    .createItemEntity(util.vector().centerOf(flusher.above(2)), Vec3.ZERO, stack);
+            scene.idle(8);
+            scene.world().modifyEntity(item, Entity::discard);
+            scene.world().createItemOnBeltLike(flusher, Direction.UP, stack);
+            scene.idle(14);
+        }
+        scene.idle(10);
+
+        scene.world().showSection(util.select().position(funnel), Direction.EAST);
+        scene.idle(15);
+        scene.world().createItemEntity(util.vector().centerOf(funnel).subtract(0.7, 0.45, 0), Vec3.ZERO, CreateFlares.ASH.asStack());
+        scene.overlay().showText(70)
+                .text("The ash can be taken out with funnels...")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(funnel, Direction.WEST));
+        scene.idle(80);
+
+        scene.overlay().showControls(util.vector().blockSurface(tray, Direction.NORTH), Pointing.RIGHT, 60).rightClick();
+        scene.overlay().showText(60)
+                .text("...or with an empty hand")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(tray, Direction.NORTH));
+        scene.idle(70);
+
+        scene.overlay().showOutlineWithText(util.select().position(tray), 80)
+                .text("When the tray is full, any new ash is lost")
+                .colored(PonderPalette.RED)
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(tray, Direction.WEST));
+        scene.idle(90);
+        scene.markAsFinished();
+    }
+
     private static void setEvaporatorItem(CreateSceneBuilder scene, BlockPos evaporator, int slot, ItemStack stack) {
         scene.world().modifyBlockEntity(evaporator, EvaporatorBlockEntity.class,
                 be -> ((ItemStackHandler) be.getItemHandler()).setStackInSlot(slot, stack.copy()));

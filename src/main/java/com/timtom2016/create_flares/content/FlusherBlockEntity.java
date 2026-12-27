@@ -195,6 +195,10 @@ public class FlusherBlockEntity extends SmartBlockEntity {
             showBurning(stack.copyWithCount(1), from);
         if (!(level instanceof ServerLevel serverLevel))
             return;
+
+        if (level.getBlockEntity(getBlockPos().below()) instanceof ResidueTrayBlockEntity tray) {
+            tray.addBurnedItems(stack.getCount());
+        }
         if (animation.get() == AnimationMode.ON && itemsToShow.size() < MAX_SHOWN) {
             itemsToShow.add(new ItemToShow(stack.copyWithCount(1), from));
             sendData();

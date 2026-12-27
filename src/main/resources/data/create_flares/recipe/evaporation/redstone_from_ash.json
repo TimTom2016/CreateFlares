@@ -1,0 +1,21 @@
+{
+  "type": "create_flares:evaporation",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "fluid": "minecraft:lava",
+      "amount": 500
+    },
+    {
+      "item": "create_flares:ash"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:redstone",
+      "chance": 0.5
+    }
+  ],
+  "processing_time": 400,
+  "heat_requirement": "heated"
+}

@@ -1,0 +1,8 @@
+{
+  "multipart": [
+    { "apply": { "model": "create_flares:block/residue_tray" } },
+    { "when": { "ash": "1|2|3" }, "apply": { "model": "create_flares:block/residue_tray_ash_1" } },
+    { "when": { "ash": "2|3" }, "apply": { "model": "create_flares:block/residue_tray_ash_2" } },
+    { "when": { "ash": "3" }, "apply": { "model": "create_flares:block/residue_tray_ash_3" } }
+  ]
+}

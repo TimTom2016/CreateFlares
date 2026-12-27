@@ -6,6 +6,7 @@ import com.timtom2016.create_flares.content.*;
 import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.tterrag.registrate.util.entry.BlockEntry;
+import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -13,6 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.SoundType;
@@ -118,6 +120,26 @@ public class CreateFlares {
                 event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CreateFlares.EVAPORATOR_BE.get(),
                         (be, side) -> be.getItemHandler());
             })
+            .register();
+
+    public static final BlockEntry<ResidueTrayBlock> RESIDUE_TRAY = REGISTRATE.block("residue_tray", ResidueTrayBlock::new)
+            .properties(p -> p.mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops())
+
+            .item()
+            .build()
+
+            .register();
+
+    public static final BlockEntityEntry<ResidueTrayBlockEntity> RESIDUE_TRAY_BE = REGISTRATE
+            .blockEntity("residue_tray", ResidueTrayBlockEntity::new)
+            .validBlock(RESIDUE_TRAY)
+            .registerCapability(event -> {
+                event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CreateFlares.RESIDUE_TRAY_BE.get(),
+                        (be, side) -> be.getItemHandler());
+            })
+            .register();
+
+    public static final ItemEntry<Item> ASH = REGISTRATE.item("ash", Item::new)
             .register();
 
     public static final RegistryEntry<RecipeType<?>, RecipeType<EvaporationRecipe>> EVAPORATION = REGISTRATE.simple("evaporation", Registries.RECIPE_TYPE,

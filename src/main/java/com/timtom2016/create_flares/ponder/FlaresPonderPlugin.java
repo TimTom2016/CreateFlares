@@ -19,5 +19,6 @@ public class FlaresPonderPlugin implements PonderPlugin {
         helper.addStoryBoard(CreateFlares.REDSTONE_VALVE.getId(), "redstone_valve", FlaresPonderScenes::redstoneValve);
         helper.addStoryBoard(CreateFlares.GRAVITY_WELL.getId(), "gravity_well", FlaresPonderScenes::gravityWell);
         helper.addStoryBoard(CreateFlares.EVAPORATOR.getId(), "evaporator", FlaresPonderScenes::evaporator);
+        helper.addStoryBoard(CreateFlares.RESIDUE_TRAY.getId(), "residue_tray", FlaresPonderScenes::residueTray);
     }
 }
