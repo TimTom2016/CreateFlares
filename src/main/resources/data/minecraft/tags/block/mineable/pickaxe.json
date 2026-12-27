@@ -3,6 +3,7 @@
     "create_flares:flarestack",
     "create_flares:flusher",
     "create_flares:gravity_well",
-    "create_flares:evaporator"
+    "create_flares:evaporator",
+    "create_flares:redstone_valve"
   ]
 }
