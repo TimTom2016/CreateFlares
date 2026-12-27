@@ -6,6 +6,7 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
 import com.simibubi.create.foundation.fluid.CombinedTankWrapper;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
+import com.simibubi.create.foundation.utility.CreateLang;
 import com.timtom2016.create_flares.Config;
 import com.timtom2016.create_flares.CreateFlares;
 import com.timtom2016.create_flares.ModTags;
@@ -139,8 +140,8 @@ public class GravityWellBlockEntity extends SmartBlockEntity implements IHaveGog
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         SmartFluidTank input = inputTank.getPrimaryHandler();
-        Lang.builder(CreateFlares.MODID)
-                .translate("goggles.gravity_well")
+        CreateLang.blockName(getBlockState())
+                .text(":")
                 .forGoggles(tooltip);
         if (!input.isEmpty())
             Lang.builder(CreateFlares.MODID)

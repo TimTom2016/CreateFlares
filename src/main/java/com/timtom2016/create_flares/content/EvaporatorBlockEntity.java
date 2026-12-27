@@ -10,7 +10,9 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
 import com.simibubi.create.foundation.fluid.CombinedTankWrapper;
 import com.simibubi.create.foundation.item.ItemHelper;
+import com.simibubi.create.foundation.utility.CreateLang;
 import com.timtom2016.create_flares.CreateFlares;
+import com.timtom2016.create_flares.GoggleHelper;
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.lang.Lang;
 import net.createmod.catnip.lang.LangNumberFormat;
@@ -265,33 +267,26 @@ public class EvaporatorBlockEntity extends SmartBlockEntity implements IHaveGogg
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        Lang.builder(CreateFlares.MODID)
-                .translate("goggles.evaporator")
+        CreateLang.blockName(getBlockState())
+                .text(":")
                 .forGoggles(tooltip);
 
         for (int tank = 0; tank < fluids.getTanks(); tank++) {
             FluidStack fluid = fluids.getFluidInTank(tank);
-            if (!fluid.isEmpty())
-                Lang.builder(CreateFlares.MODID)
-                        .add(fluid.getHoverName())
-                        .style(ChatFormatting.GRAY)
-                        .add(Lang.builder(CreateFlares.MODID)
-                                .translate("goggles.evaporator.fluid", LangNumberFormat.format(fluid.getAmount()), LangNumberFormat.format(TANK_CAPACITY))
-                                .style(ChatFormatting.BLUE))
-                        .forGoggles(tooltip, 1);
+            if (fluid.isEmpty())
+                continue;
+            CreateLang.fluidName(fluid)
+                    .style(ChatFormatting.GRAY)
+                    .add(CreateLang.text(" ")
+                            .add(CreateLang.number(fluid.getAmount()))
+                            .text(" / ")
+                            .add(CreateLang.number(fluids.getTankCapacity(tank)))
+                            .add(CreateLang.translate("generic.unit.millibuckets"))
+                            .style(ChatFormatting.BLUE))
+                    .forGoggles(tooltip, 1);
         }
 
-        for (int slot = 0; slot < items.getSlots(); slot++) {
-            ItemStack stack = items.getStackInSlot(slot);
-            if (!stack.isEmpty())
-                Lang.builder(CreateFlares.MODID)
-                        .add(stack.getHoverName())
-                        .style(ChatFormatting.GRAY)
-                        .add(Lang.builder(CreateFlares.MODID)
-                                .text(" x" + stack.getCount())
-                                .style(ChatFormatting.GREEN))
-                        .forGoggles(tooltip, 1);
-        }
+        GoggleHelper.addItems(tooltip, items);
 
         HeatLevel heat = getHeat() == HeatLevel.FADING ? HeatLevel.KINDLED : getHeat();
         Lang.builder(CreateFlares.MODID)
