@@ -1,6 +1,7 @@
 package com.timtom2016.create_flares.content;
 
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour;
 import com.simibubi.create.content.processing.basin.BasinBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.processing.recipe.ProcessingOutput;
@@ -31,6 +32,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 
@@ -86,6 +88,8 @@ public class EvaporatorBlockEntity extends SmartBlockEntity implements IHaveGogg
         inputTank.getPrimaryHandler().setValidator(stack -> anyRecipe(recipe -> recipe.getFluid().ingredient().test(stack)));
         outputTank = new SmartFluidTankBehaviour(SmartFluidTankBehaviour.OUTPUT, this, 1, TANK_CAPACITY, false).forbidInsertion();
         fluids = new CombinedTankWrapper(inputTank.getCapability(), outputTank.getCapability());
+        behaviours.add(new DirectBeltInputBehaviour(this)
+                .setInsertionHandler((item, side, simulate) -> ItemHandlerHelper.insertItem(items, item.stack, simulate)));
         behaviours.add(inputTank);
         behaviours.add(outputTank);
     }
