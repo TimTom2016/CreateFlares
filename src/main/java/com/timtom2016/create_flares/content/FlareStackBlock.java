@@ -2,6 +2,7 @@ package com.timtom2016.create_flares.content;
 
 import com.simibubi.create.api.equipment.goggles.IProxyHoveringInformation;
 import com.simibubi.create.foundation.block.IBE;
+import com.simibubi.create.foundation.blockEntity.ComparatorUtil;
 import com.timtom2016.create_flares.CreateFlares;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -116,6 +117,16 @@ public class FlareStackBlock extends Block implements IBE<FlareStackBlockEntity>
     @Override
     public BlockPos getInformationSource(Level level, BlockPos pos, BlockState state) {
         return isLower(state) ? pos : pos.below();
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(@NotNull BlockState state) {
+        return isLower(state);
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos) {
+        return ComparatorUtil.levelOfSmartFluidTank(level, pos);
     }
 
     @Override

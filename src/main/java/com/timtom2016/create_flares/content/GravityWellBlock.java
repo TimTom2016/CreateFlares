@@ -4,6 +4,7 @@ import com.simibubi.create.foundation.block.IBE;
 import com.timtom2016.create_flares.CreateFlares;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,6 +32,20 @@ public class GravityWellBlock extends Block implements IBE<GravityWellBlockEntit
     @Override
     public Class<GravityWellBlockEntity> getBlockEntityClass() {
         return GravityWellBlockEntity.class;
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(@NotNull BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos) {
+        GravityWellBlockEntity be = getBlockEntity(level, pos);
+        if (be != null) {
+            return be.getComparatorLevel();
+        }
+        return 0;
     }
 
     @Override

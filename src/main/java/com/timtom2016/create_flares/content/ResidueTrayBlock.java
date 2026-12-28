@@ -20,6 +20,7 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.NotNull;
 
 public class ResidueTrayBlock extends Block implements IBE<ResidueTrayBlockEntity>, IWrenchable {
@@ -69,6 +70,20 @@ public class ResidueTrayBlock extends Block implements IBE<ResidueTrayBlockEntit
             }
             return InteractionResult.SUCCESS;
         });
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(@NotNull BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos) {
+        ResidueTrayBlockEntity be = getBlockEntity(level, pos);
+        if (be != null) {
+            return ItemHandlerHelper.calcRedstoneFromInventory(be.getItemHandler());
+        }
+        return 0;
     }
 
     @Override

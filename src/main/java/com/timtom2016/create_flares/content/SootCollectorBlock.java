@@ -22,6 +22,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.NotNull;
 
 public class SootCollectorBlock extends Block implements IBE<SootCollectorBlockEntity>, IWrenchable {
@@ -77,6 +78,19 @@ public class SootCollectorBlock extends Block implements IBE<SootCollectorBlockE
         });
     }
 
+    @Override
+    protected boolean hasAnalogOutputSignal(@NotNull BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos) {
+        SootCollectorBlockEntity be = getBlockEntity(level, pos);
+        if (be != null) {
+            return ItemHandlerHelper.calcRedstoneFromInventory(be.getItemHandler());
+        }
+        return 0;
+    }
 
     @Override
     public BlockEntityType<? extends SootCollectorBlockEntity> getBlockEntityType() {

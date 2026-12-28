@@ -1,6 +1,7 @@
 package com.timtom2016.create_flares.content;
 
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.foundation.blockEntity.ComparatorUtil;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
@@ -168,6 +169,11 @@ public class GravityWellBlockEntity extends SmartBlockEntity implements IHaveGog
                 .style(ChatFormatting.GOLD)
                 .forGoggles(tooltip, 1);
         return true;
+    }
+
+    public int getComparatorLevel() {
+        SmartFluidTank tank = inputTank.getPrimaryHandler();
+        return ComparatorUtil.fractionToRedstoneLevel((double) tank.getFluidAmount() / tank.getCapacity());
     }
 
     @Override
