@@ -86,7 +86,17 @@ public class Config {
         SERVER.push("residue_tray");
     }
 
-    public static final ModConfigSpec.IntValue RESIDUE_CHANCE = SERVER.comment("Chance that a burned item leaves residue, rolled for every item in a stack (%)").defineInRange("residueChance", 5, 0, 100);
+    public static final ModConfigSpec.IntValue ASH_RESIDUE_CHANCE = SERVER.comment("Average ash per burned item (%)").defineInRange("residueChance", 5, 0, 100);
+
+    static {
+        SERVER.pop();
+    }
+
+    static {
+        SERVER.push("soot_collector");
+    }
+
+    public static final ModConfigSpec.IntValue SOOT_RESIDUE_CHANCE = SERVER.comment("Average soot per burned bucket (%)").defineInRange("residueChance", 10, 0, 100);
 
     static {
         SERVER.pop();

@@ -21,6 +21,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -110,7 +111,6 @@ public class FlusherBlockEntity extends SmartBlockEntity {
         return handler == null ? item.stack : handler.insertItem(0, item.stack, simulate);
     }
 
-    // Only from the top and over the lower walls
     @Nullable
     public VoidItemHandler getVoidHandler(@Nullable Direction side) {
         Direction from = side == null ? Direction.UP : side;

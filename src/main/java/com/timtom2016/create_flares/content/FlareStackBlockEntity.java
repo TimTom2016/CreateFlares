@@ -14,11 +14,13 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -50,9 +52,22 @@ public class FlareStackBlockEntity extends SmartBlockEntity implements IHaveGogg
     public void lazyTick() {
         super.lazyTick();
         if (level != null && (!level.isClientSide || isVirtual()) && isBurning()) {
-            tank.getPrimaryHandler().drain(Config.BURN_PER_TICK.get() * BURN_INTERVAL, IFluidHandler.FluidAction.EXECUTE);
+            FluidStack drained = tank.getPrimaryHandler().drain(Config.BURN_PER_TICK.get() * BURN_INTERVAL, IFluidHandler.FluidAction.EXECUTE);
+            SootCollectorBlockEntity collector = getSootCollector();
+            if (collector != null && !level.isClientSide)
+                collector.addSoot(drained.getAmount());
         }
     }
+
+    private @Nullable SootCollectorBlockEntity getSootCollector() {
+        assert level != null;
+        BlockEntity entity = level.getBlockEntity(worldPosition.above(2));
+        if (entity instanceof SootCollectorBlockEntity collector) {
+            return collector;
+        }
+        return null;
+    }
+
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
@@ -85,8 +100,9 @@ public class FlareStackBlockEntity extends SmartBlockEntity implements IHaveGogg
 
     private void spawnParticles() {
         RandomSource random = level.random;
+        boolean hasCollector = getSootCollector() != null;
         double x = worldPosition.getX() + 0.5;
-        double y = worldPosition.getY() + 2;
+        double y = worldPosition.getY() + (hasCollector ? 2.75 : 2);
         double z = worldPosition.getZ() + 0.5;
 
         if (random.nextInt(4) == 0) {
@@ -97,7 +113,7 @@ public class FlareStackBlockEntity extends SmartBlockEntity implements IHaveGogg
                     0, 0.03125, 0);
         }
 
-        if (Config.SHOW_SMOKE.get() && random.nextFloat() < 0.11f) {
+        if (Config.SHOW_SMOKE.get() && random.nextFloat() < (hasCollector ? 0.05f : 0.11f)) {
             int count = random.nextInt(2) + 2;
             for (int i = 0; i < count; i++)
                 level.addAlwaysVisibleParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, true,

@@ -6,7 +6,9 @@
   "block.create_flares.gravity_well": "Gravity Well",
   "block.create_flares.evaporator": "Evaporator",
   "block.create_flares.residue_tray": "Residue Tray",
+  "block.create_flares.soot_collector": "Soot Collector",
   "item.create_flares.ash": "Ash",
+  "item.create_flares.soot": "Soot",
   "create_flares.recipe.evaporation": "Evaporation",
   "create_flares.recipe.evaporation.time": "%ss",
   "create_flares.recipe.evaporation.time_reduced": "%ss (-%s%%)",
@@ -73,5 +75,11 @@
   "create_flares.ponder.residue_tray.text_3": "Every item that is burned has a chance to leave some ash behind",
   "create_flares.ponder.residue_tray.text_4": "The ash can be taken out with funnels...",
   "create_flares.ponder.residue_tray.text_5": "...or with an empty hand",
-  "create_flares.ponder.residue_tray.text_6": "When the tray is full, any new ash is lost"
+  "create_flares.ponder.residue_tray.text_6": "When the tray is full, any new ash is lost",
+  "create_flares.ponder.soot_collector.header": "Collecting Soot using Soot Collectors",
+  "create_flares.ponder.soot_collector.text_1": "The Soot Collector catches the soot of a Flarestack",
+  "create_flares.ponder.soot_collector.text_2": "It can only be placed on top of a Flarestack",
+  "create_flares.ponder.soot_collector.text_3": "While the Flarestack burns fluids, soot builds up inside",
+  "create_flares.ponder.soot_collector.text_4": "Funnels can not reach the soot, only Mechanical Arms can take it out...",
+  "create_flares.ponder.soot_collector.text_5": "...or you, with an empty hand"
 }

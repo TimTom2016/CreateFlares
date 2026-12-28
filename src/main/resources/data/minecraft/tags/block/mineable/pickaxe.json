@@ -5,6 +5,7 @@
     "create_flares:gravity_well",
     "create_flares:evaporator",
     "create_flares:residue_tray",
+    "create_flares:soot_collector",
     "create_flares:redstone_valve"
   ]
 }

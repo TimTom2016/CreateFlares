@@ -1,6 +1,8 @@
 package com.timtom2016.create_flares;
 
 import com.mojang.logging.LogUtils;
+import com.simibubi.create.api.registry.CreateRegistries;
+import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPointType;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import com.timtom2016.create_flares.content.*;
 import com.tterrag.registrate.Registrate;
@@ -139,7 +141,27 @@ public class CreateFlares {
             })
             .register();
 
+    public static final BlockEntry<SootCollectorBlock> SOOT_COLLECTOR = REGISTRATE.block("soot_collector", SootCollectorBlock::new)
+            .properties(p -> p.mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntityEntry<SootCollectorBlockEntity> SOOT_COLLECTOR_BE = REGISTRATE
+            .blockEntity("soot_collector", SootCollectorBlockEntity::new)
+            .validBlock(SOOT_COLLECTOR)
+            .registerCapability(event -> event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+                    CreateFlares.SOOT_COLLECTOR_BE.get(), (be, side) -> be.getReadOnlyItems()))
+            .register();
+
+    // I use this for registering for mechanical arm, so arm knows where to take the items out of and that he can even do that
+    public static final RegistryEntry<ArmInteractionPointType, SootCollectorArmPoint.Type> SOOT_COLLECTOR_ARM_POINT = REGISTRATE.simple("soot_collector",
+            CreateRegistries.ARM_INTERACTION_POINT_TYPE, SootCollectorArmPoint.Type::new);
+
     public static final ItemEntry<Item> ASH = REGISTRATE.item("ash", Item::new)
+            .register();
+
+    public static final ItemEntry<Item> SOOT = REGISTRATE.item("soot", Item::new)
             .register();
 
     public static final RegistryEntry<RecipeType<?>, RecipeType<EvaporationRecipe>> EVAPORATION = REGISTRATE.simple("evaporation", Registries.RECIPE_TYPE,

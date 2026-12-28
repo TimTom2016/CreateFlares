@@ -2,11 +2,13 @@ package com.timtom2016.create_flares.ponder;
 
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import com.timtom2016.create_flares.Config;
 import com.timtom2016.create_flares.CreateFlares;
 import com.timtom2016.create_flares.content.EvaporatorBlockEntity;
+import com.timtom2016.create_flares.content.FlareStackBlockEntity;
 import com.timtom2016.create_flares.content.GravityWellBlockEntity;
 import com.timtom2016.create_flares.content.RedstoneValveBlock;
 import net.createmod.catnip.math.Pointing;
@@ -541,6 +543,86 @@ public class FlaresPonderScenes {
                 .pointAt(util.vector().blockSurface(tray, Direction.WEST));
         scene.idle(90);
         scene.markAsFinished();
+    }
+
+    public static void sootCollector(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("soot_collector", "Collecting Soot using Soot Collectors");
+        scene.configureBasePlate(0, 0, 5);
+        scene.showBasePlate();
+
+        BlockPos flarestack = util.grid().at(1, 1, 3);
+        BlockPos collector = flarestack.above(2);
+        BlockPos arm = util.grid().at(2, 2, 1);
+        BlockPos depot = util.grid().at(3, 1, 0);
+        ItemStack soot = CreateFlares.SOOT.asStack();
+
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(flarestack, flarestack.above()), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(collector), Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showText(70)
+                .text("The Soot Collector catches the soot of a Flarestack")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(collector, Direction.WEST));
+        scene.idle(80);
+
+        scene.overlay().showText(70)
+                .text("It can only be placed on top of a Flarestack")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(flarestack.above(), Direction.WEST));
+        scene.idle(80);
+
+        fillFlarestack(scene, flarestack);
+        scene.idle(10);
+        scene.overlay().showText(70)
+                .text("While the Flarestack burns fluids, soot builds up inside")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(collector, Direction.WEST));
+        scene.idle(80);
+
+        fillFlarestack(scene, flarestack);
+        scene.world().showSection(util.select().position(depot), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(arm.below(), arm), Direction.DOWN);
+        scene.idle(15);
+        scene.world().setKineticSpeed(util.select().position(arm), 96);
+        scene.overlay().showText(110)
+                .text("Funnels can not reach the soot, only Mechanical Arms can take it out...")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(arm, Direction.WEST));
+        scene.idle(10);
+        scene.world().instructArm(arm, ArmBlockEntity.Phase.MOVE_TO_INPUT, ItemStack.EMPTY, 0);
+        scene.idle(30);
+        fillFlarestack(scene, flarestack);
+        scene.world().instructArm(arm, ArmBlockEntity.Phase.SEARCH_OUTPUTS, soot, -1);
+        scene.idle(30);
+        scene.world().instructArm(arm, ArmBlockEntity.Phase.MOVE_TO_OUTPUT, soot, 0);
+        scene.idle(30);
+        scene.world().createItemOnBeltLike(depot, Direction.UP, soot);
+        scene.world().instructArm(arm, ArmBlockEntity.Phase.SEARCH_INPUTS, ItemStack.EMPTY, -1);
+        scene.idle(30);
+
+        fillFlarestack(scene, flarestack);
+        scene.overlay().showControls(util.vector().blockSurface(collector, Direction.NORTH), Pointing.RIGHT, 60).rightClick();
+        scene.overlay().showText(60)
+                .text("...or you, with an empty hand")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(collector, Direction.NORTH));
+        scene.idle(70);
+        scene.markAsFinished();
+    }
+
+    private static void fillFlarestack(CreateSceneBuilder scene, BlockPos flarestack) {
+        FluidStack lava = new FluidStack(Fluids.LAVA, Integer.MAX_VALUE);
+        scene.world().modifyBlockEntity(flarestack, FlareStackBlockEntity.class,
+                be -> be.tank.getPrimaryHandler().fill(lava, IFluidHandler.FluidAction.EXECUTE));
     }
 
     private static void setEvaporatorItem(CreateSceneBuilder scene, BlockPos evaporator, int slot, ItemStack stack) {

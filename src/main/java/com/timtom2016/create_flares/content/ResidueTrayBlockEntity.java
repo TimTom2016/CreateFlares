@@ -4,12 +4,9 @@ import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.item.ItemHelper;
-import com.simibubi.create.foundation.utility.CreateLang;
 import com.timtom2016.create_flares.Config;
 import com.timtom2016.create_flares.CreateFlares;
 import com.timtom2016.create_flares.GoggleHelper;
-import net.createmod.catnip.lang.Lang;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -73,7 +70,7 @@ public class ResidueTrayBlockEntity extends SmartBlockEntity implements IHaveGog
 
     public void addBurnedItems(int amount) {
         assert level != null;
-        int total = amount * Config.RESIDUE_CHANCE.get();
+        int total = amount * Config.ASH_RESIDUE_CHANCE.get();
         int residue = total / 100;
         if (level.random.nextInt(100) < total % 100)
             residue++;
@@ -104,10 +101,6 @@ public class ResidueTrayBlockEntity extends SmartBlockEntity implements IHaveGog
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        ItemStack ash = items.getStackInSlot(0);
-        if (ash.isEmpty())
-            return false;
-
         GoggleHelper.addItems(tooltip, items);
         return true;
     }

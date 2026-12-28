@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:chute"
+    },
+    "N": {
+      "item": "create:nozzle"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    }
+  },
+  "pattern": [
+    "C",
+    "N",
+    "B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_flares:soot_collector"
+  }
+}

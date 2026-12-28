@@ -18,10 +18,10 @@ Create addon that burns, boils and deletes stuff you have too much of.
     - Deletes items using lava. Takes them from the top or over the two low walls.
 - Evaporator
     - Boils fluids until something is left over
-    - Gets faster with heat from below, like a Blaze Burner. Some recipes don't work without it
+    - Gets faster with heat from below, like a Blaze Burner.
 - Gravity Well
     - Put in 10,000 buckets of water or lava, get infinite water or lava. Yes, ten thousand. There's a config
-    - Can be moved with contraptions. If you break it, the fluid is gone
+    - Can be moved with contraptions. If you break it, the fluid is gone.
 - Redstone Valve
     - A fluid valve, but with redstone.
 - Residue Tray
@@ -47,9 +47,12 @@ Create addon that burns, boils and deletes stuff you have too much of.
 
 ## License
 
-MIT.
+MIT, except the ash and soot textures, see below.
 
 ## Credits
 
 - The [Create](https://github.com/Creators-of-Create/Create) team, for the mod this one can't run without. They didn't
   make this addon, so don't bug them about it
+- Ash and soot textures by [malcolmriley](https://github.com/malcolmriley), from
+  [unused-textures](https://github.com/malcolmriley/unused-textures), licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
