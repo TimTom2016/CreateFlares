@@ -24,6 +24,10 @@ Create addon that burns, boils and deletes stuff you have too much of.
     - Can be moved with contraptions. If you break it, the fluid is gone
 - Redstone Valve
     - A fluid valve, but with redstone.
+- Residue Tray
+    - Collects the ash from burning items by the flusher. Just place it below and collect everything.
+- Ash
+    - Can be used with the evaporator to generate gunpowder and redstone.
 
 ## Requirements
 
