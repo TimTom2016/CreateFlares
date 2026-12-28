@@ -28,6 +28,10 @@ Create addon that burns, boils and deletes stuff you have too much of.
     - Collects the ash from burning items by the flusher. Just place it below and collect everything.
 - Ash
     - Can be used with the evaporator to generate gunpowder and redstone.
+- Soot Collector
+    - Similar to Residue Tray but placed on top of Flarestacks to collect Soot.
+- Soot
+    - Can be used to get coal, ink sacs and black dye
 
 ## Requirements
 
