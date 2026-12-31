@@ -2,6 +2,7 @@ package com.timtom2016.create_flares;
 
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.api.registry.CreateRegistries;
+import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPointType;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import com.timtom2016.create_flares.content.*;
@@ -155,6 +156,21 @@ public class CreateFlares {
             .validBlock(SOOT_COLLECTOR)
             .registerCapability(event -> event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
                     CreateFlares.SOOT_COLLECTOR_BE.get(), (be, side) -> be.getReadOnlyItems()))
+            .register();
+
+    public static final BlockEntry<MechanicalRetrieverBlock> MECHANICAL_RETRIEVER = REGISTRATE.block("mechanical_retriever", MechanicalRetrieverBlock::new)
+            .properties(p -> p.mapColor(MapColor.METAL).strength(3.0f).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops())
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, Config.RETRIEVER_STRESS_IMPACT))
+            .item(MechanicalRetrieverItem::new)
+            .build()
+            .register();
+
+    public static final BlockEntityEntry<MechanicalRetrieverBlockEntity> MECHANICAL_RETRIEVER_BE = REGISTRATE
+            .blockEntity("mechanical_retriever", MechanicalRetrieverBlockEntity::new)
+            .validBlock(MECHANICAL_RETRIEVER)
+            .registerCapability(event -> event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+                    CreateFlares.MECHANICAL_RETRIEVER_BE.get(), (be, side) -> be.getInventory()))
+            .renderer(() -> MechanicalRetrieverRenderer::new)
             .register();
 
     // I use this for registering for mechanical arm, so arm knows where to take the items out of and that he can even do that

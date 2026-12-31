@@ -32,6 +32,9 @@ Create addon that burns, boils and deletes stuff you have too much of.
     - Similar to Residue Tray but placed on top of Flarestacks to collect Soot.
 - Soot
     - Can be used to get coal, ink sacs and black dye
+- Mechanical Retriever
+    - Sucks up items lying around and shoots them into a storage. Right-click the storage with it before placing it.
+    - Has a filter, and can be set to only take items that are about to despawn.
 
 ## Requirements
 

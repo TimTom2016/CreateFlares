@@ -102,6 +102,16 @@ public class Config {
         SERVER.pop();
     }
 
+    static {
+        SERVER.push("mechanical_retriever");
+    }
+
+    public static final ModConfigSpec.DoubleValue RETRIEVER_STRESS_IMPACT = SERVER.comment("Stress impact, gets multiplied by the speed (RPM)").defineInRange("stressImpact", 2.0, 0.0, 1024.0);
+
+    static {
+        SERVER.pop();
+    }
+
     static final ModConfigSpec SERVER_SPEC = SERVER.build();
 
     private static final ModConfigSpec.Builder CLIENT = new ModConfigSpec.Builder();

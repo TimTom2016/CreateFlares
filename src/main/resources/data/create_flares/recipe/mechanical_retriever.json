@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "create:nozzle"
+    },
+    "F": {
+      "item": "create:encased_fan"
+    },
+    "A": {
+      "item": "create:mechanical_arm"
+    }
+  },
+  "pattern": [
+    "N",
+    "F",
+    "A"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_flares:mechanical_retriever"
+  }
+}

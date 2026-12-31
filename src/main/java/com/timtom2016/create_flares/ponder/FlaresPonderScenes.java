@@ -10,8 +10,10 @@ import com.timtom2016.create_flares.CreateFlares;
 import com.timtom2016.create_flares.content.EvaporatorBlockEntity;
 import com.timtom2016.create_flares.content.FlareStackBlockEntity;
 import com.timtom2016.create_flares.content.GravityWellBlockEntity;
+import com.timtom2016.create_flares.content.MechanicalRetrieverBlockEntity;
 import com.timtom2016.create_flares.content.RedstoneValveBlock;
 import net.createmod.catnip.math.Pointing;
+import net.createmod.catnip.math.VecHelper;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.element.ElementLink;
 import net.createmod.ponder.api.element.EntityElement;
@@ -21,6 +23,10 @@ import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -31,6 +37,9 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.function.Consumer;
 
 public class FlaresPonderScenes {
     public static void flarestack(SceneBuilder builder, SceneBuildingUtil util) {
@@ -628,5 +637,162 @@ public class FlaresPonderScenes {
     private static void setEvaporatorItem(CreateSceneBuilder scene, BlockPos evaporator, int slot, ItemStack stack) {
         scene.world().modifyBlockEntity(evaporator, EvaporatorBlockEntity.class,
                 be -> ((ItemStackHandler) be.getItemHandler()).setStackInSlot(slot, stack.copy()));
+    }
+
+    public static void mechanicalRetriever(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("mechanical_retriever", "Collecting Items using Mechanical Retrievers");
+        scene.configureBasePlate(0, 0, 5);
+        scene.showBasePlate();
+
+        BlockPos retriever = util.grid().at(2, 1, 2);
+        BlockPos chest = util.grid().at(4, 1, 2);
+        Selection retrieverSelection = util.select().position(retriever);
+        Selection cogs = util.select().fromTo(2, 1, 3, 2, 1, 4);
+        Vec3 filterSlot = util.vector().of(2.75, 1.19, 2);
+        Vec3 modeSlot = util.vector().of(2.25, 1.19, 2);
+        Vec3 storage = util.vector().topOf(chest);
+        Vec3 left = util.vector().of(0.6, 1, 1.3);
+        Vec3 right = util.vector().of(1.4, 1, 0.5);
+        Vec3 middle = left.add(right).scale(0.5);
+        ItemStack iron = new ItemStack(Items.IRON_INGOT);
+        ItemStack copper = new ItemStack(Items.COPPER_INGOT);
+        ItemStack cobblestone = new ItemStack(Items.COBBLESTONE);
+
+        scene.idle(10);
+        scene.world().showSection(util.select().position(chest), Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showControls(storage, Pointing.DOWN, 60)
+                .rightClick()
+                .withItem(CreateFlares.MECHANICAL_RETRIEVER.asStack());
+        scene.idle(7);
+        scene.overlay().showOutline(PonderPalette.OUTPUT, chest, util.select().position(chest), 80);
+        scene.overlay().showText(80)
+                .text("Right-click a container with the Mechanical Retriever to select it as the storage...")
+                .colored(PonderPalette.OUTPUT)
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(chest, Direction.WEST));
+        scene.idle(90);
+
+        scene.world().showSection(retrieverSelection, Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showText(60)
+                .text("...and then place it up to 5 blocks away")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().blockSurface(retriever, Direction.WEST));
+        scene.idle(70);
+
+        scene.world().showSection(cogs, Direction.NORTH);
+        scene.idle(10);
+        scene.world().setKineticSpeed(retrieverSelection, 64);
+        scene.world().setKineticSpeed(util.select().position(2, 1, 3), -64);
+        scene.world().setKineticSpeed(util.select().position(2, 1, 4), 64);
+        ElementLink<EntityElement> ironEntity = scene.world().createItemEntity(left.add(0, 2, 0), Vec3.ZERO, iron);
+        ElementLink<EntityElement> copperEntity = scene.world().createItemEntity(right.add(0, 2, 0), Vec3.ZERO, copper);
+        scene.idle(15);
+        scene.overlay().showText(80)
+                .text("With power, it sucks up the items around it...")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(middle);
+        scene.idle(20);
+        aimRetriever(scene, retriever, middle);
+        scene.idle(30);
+        scene.world().modifyEntity(ironEntity, Entity::discard);
+        scene.world().modifyEntity(copperEntity, Entity::discard);
+        suckItem(scene, retriever, middle, iron, left);
+        suckItem(scene, retriever, middle, copper, right);
+        scene.idle(12);
+        aimRetriever(scene, retriever, middle);
+        scene.idle(28);
+
+        scene.overlay().showText(70)
+                .text("...and shoots them into the storage")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().of(4, 1.1, 2.5));
+        aimRetriever(scene, retriever, storage);
+        scene.idle(30);
+        throwItem(scene, retriever, storage, iron);
+        throwItem(scene, retriever, storage, copper);
+        aimRetriever(scene, retriever, null);
+        scene.idle(35);
+
+        scene.overlay().showFilterSlotInput(filterSlot, Direction.NORTH, 70);
+        scene.overlay().showText(70)
+                .text("With a filter, it only picks up matching items")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(filterSlot);
+        scene.idle(20);
+        scene.world().setFilterData(retrieverSelection, MechanicalRetrieverBlockEntity.class, iron);
+        scene.idle(30);
+        ironEntity = scene.world().createItemEntity(left.add(0, 2, 0), Vec3.ZERO, iron);
+        ElementLink<EntityElement> cobblestoneEntity = scene.world().createItemEntity(right.add(0, 2, 0), Vec3.ZERO, cobblestone);
+        scene.idle(20);
+        aimRetriever(scene, retriever, left);
+        scene.idle(30);
+        scene.world().modifyEntity(ironEntity, Entity::discard);
+        suckItem(scene, retriever, left, iron, left);
+        scene.idle(12);
+        aimRetriever(scene, retriever, storage);
+        scene.idle(30);
+        throwItem(scene, retriever, storage, iron);
+        aimRetriever(scene, retriever, null);
+        scene.idle(20);
+
+        scene.overlay().showScrollInput(modeSlot, Direction.NORTH, 90);
+        scene.overlay().showText(90)
+                .text("The other slot sets if it picks up all items or only those about to despawn")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(modeSlot);
+        scene.idle(100);
+        scene.world().modifyEntity(cobblestoneEntity, Entity::discard);
+        scene.markAsFinished();
+    }
+
+    private static void aimRetriever(CreateSceneBuilder scene, BlockPos retriever, @Nullable Vec3 target) {
+        updateRetriever(scene, retriever, target, tag -> {
+            tag.remove("SuckedItems");
+            tag.putInt("ThrownSlot", -1);
+        });
+    }
+
+    private static void suckItem(CreateSceneBuilder scene, BlockPos retriever, Vec3 target, ItemStack stack, Vec3 start) {
+        updateRetriever(scene, retriever, target, tag -> {
+            CompoundTag item = new CompoundTag();
+            item.put("Stack", stack.save(scene.world().getHolderLookupProvider()));
+            item.put("Start", VecHelper.writeNBT(start));
+            ListTag items = tag.getList("SuckedItems", Tag.TAG_COMPOUND);
+            items.add(item);
+            tag.put("SuckedItems", items);
+            tag.putInt("FlightTime", 0);
+        });
+    }
+
+    private static void throwItem(CreateSceneBuilder scene, BlockPos retriever, Vec3 target, ItemStack stack) {
+        updateRetriever(scene, retriever, target, tag -> {
+            ItemStackHandler inventory = new ItemStackHandler(9);
+            inventory.setStackInSlot(0, stack);
+            tag.put("Inventory", inventory.serializeNBT(scene.world().getHolderLookupProvider()));
+            tag.putInt("ThrownSlot", 0);
+            tag.putInt("FlightTime", 0);
+        });
+        scene.idle(8);
+    }
+
+    private static void updateRetriever(CreateSceneBuilder scene, BlockPos retriever, @Nullable Vec3 target, Consumer<CompoundTag> change) {
+        scene.world().modifyBlockEntity(retriever, MechanicalRetrieverBlockEntity.class, be -> {
+            HolderLookup.Provider registries = scene.world().getHolderLookupProvider();
+            CompoundTag tag = be.getUpdateTag(registries);
+            tag.remove("Target");
+            if (target != null)
+                tag.put("Target", VecHelper.writeNBT(target));
+            change.accept(tag);
+            be.readClient(tag, registries);
+        });
     }
 }
