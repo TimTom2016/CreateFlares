@@ -1,0 +1,23 @@
+{
+  "parent": "create_flares:main/gravity_well",
+  "display": {
+    "icon": {
+      "id": "minecraft:bucket"
+    },
+    "title": {
+      "translate": "advancement.create_flares.fill_gravity_well"
+    },
+    "description": {
+      "translate": "advancement.create_flares.fill_gravity_well.desc"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "create_flares:gravity_well_filled"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

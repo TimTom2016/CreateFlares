@@ -1,0 +1,25 @@
+{
+  "parent": "create_flares:main/burn_fluid",
+  "display": {
+    "icon": {
+      "id": "create:chocolate_bucket"
+    },
+    "title": {
+      "translate": "advancement.create_flares.burn_chocolate"
+    },
+    "description": {
+      "translate": "advancement.create_flares.burn_chocolate.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "create_flares:fluid_burned",
+      "conditions": {
+        "item": {
+          "items": "create:chocolate_bucket"
+        }
+      }
+    }
+  }
+}

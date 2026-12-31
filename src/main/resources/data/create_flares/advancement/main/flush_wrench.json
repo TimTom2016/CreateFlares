@@ -1,0 +1,26 @@
+{
+  "parent": "create_flares:main/flush_item",
+  "display": {
+    "icon": {
+      "id": "create:wrench"
+    },
+    "title": {
+      "translate": "advancement.create_flares.flush_wrench"
+    },
+    "description": {
+      "translate": "advancement.create_flares.flush_wrench.desc"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "create_flares:item_flushed",
+      "conditions": {
+        "item": {
+          "items": "create:wrench"
+        }
+      }
+    }
+  }
+}

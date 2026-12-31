@@ -11,6 +11,7 @@ import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTank
 import com.simibubi.create.foundation.fluid.CombinedTankWrapper;
 import com.simibubi.create.foundation.item.ItemHelper;
 import com.simibubi.create.foundation.utility.CreateLang;
+import com.timtom2016.create_flares.AdvancementHelper;
 import com.timtom2016.create_flares.CreateFlares;
 import com.timtom2016.create_flares.GoggleHelper;
 import net.createmod.catnip.animation.LerpedFloat;
@@ -222,6 +223,7 @@ public class EvaporatorBlockEntity extends SmartBlockEntity implements IHaveGogg
         if (!recipe.getResultFluid().isEmpty())
             outputTank.getPrimaryHandler().fill(recipe.getResultFluid().copy(), FluidAction.EXECUTE);
 
+        AdvancementHelper.forNearbyPlayers(level, worldPosition, player -> CreateFlares.FLUID_EVAPORATED.get().trigger(player));
         level.playSound(null, worldPosition, CreateFlares.EVAPORATOR_FINISH.get(), SoundSource.BLOCKS,
                 0.15f, 1.3f + level.random.nextFloat() * 0.3f);
     }

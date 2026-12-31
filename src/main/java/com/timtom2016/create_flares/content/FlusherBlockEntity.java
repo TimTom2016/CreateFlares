@@ -8,6 +8,8 @@ import com.simibubi.create.foundation.blockEntity.behaviour.CenteredSideValueBox
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.INamedIconOptions;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
 import com.simibubi.create.foundation.gui.AllIcons;
+import com.timtom2016.create_flares.AdvancementHelper;
+import com.timtom2016.create_flares.CreateFlares;
 import net.createmod.catnip.nbt.NBTHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -195,6 +197,7 @@ public class FlusherBlockEntity extends SmartBlockEntity {
             showBurning(stack.copyWithCount(1), from);
         if (!(level instanceof ServerLevel serverLevel))
             return;
+        AdvancementHelper.forNearbyPlayers(level, worldPosition, player -> CreateFlares.ITEM_FLUSHED.get().trigger(player, stack));
 
         if (level.getBlockEntity(getBlockPos().below()) instanceof ResidueTrayBlockEntity tray) {
             tray.addBurnedItems(stack.getCount());

@@ -1,0 +1,20 @@
+{
+  "parent": "create_flares:main/root",
+  "display": {
+    "icon": {
+      "id": "create_flares:flarestack"
+    },
+    "title": {
+      "translate": "advancement.create_flares.burn_fluid"
+    },
+    "description": {
+      "translate": "advancement.create_flares.burn_fluid.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "create_flares:fluid_burned"
+    }
+  }
+}

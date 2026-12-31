@@ -1,0 +1,27 @@
+{
+  "parent": "create_flares:main/flush_item",
+  "display": {
+    "icon": {
+      "id": "create_flares:ash"
+    },
+    "title": {
+      "translate": "advancement.create_flares.ash"
+    },
+    "description": {
+      "translate": "advancement.create_flares.ash.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_flares:ash"
+          }
+        ]
+      }
+    }
+  }
+}

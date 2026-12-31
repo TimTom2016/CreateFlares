@@ -1,0 +1,26 @@
+{
+  "parent": "create_flares:main/flush_item",
+  "display": {
+    "icon": {
+      "id": "create_flares:flusher"
+    },
+    "title": {
+      "translate": "advancement.create_flares.flush_flusher"
+    },
+    "description": {
+      "translate": "advancement.create_flares.flush_flusher.desc"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "create_flares:item_flushed",
+      "conditions": {
+        "item": {
+          "items": "create_flares:flusher"
+        }
+      }
+    }
+  }
+}

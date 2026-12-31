@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "create_flares:flarestack"
+    },
+    "title": {
+      "translate": "advancement.create_flares.root"
+    },
+    "description": {
+      "translate": "advancement.create_flares.root.desc"
+    },
+    "frame": "task",
+    "background": "create:textures/block/industrial_iron_block.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create:andesite_alloy",
+              "create_flares:flarestack",
+              "create_flares:flusher",
+              "create_flares:redstone_valve",
+              "create_flares:gravity_well",
+              "create_flares:evaporator",
+              "create_flares:residue_tray",
+              "create_flares:soot_collector"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

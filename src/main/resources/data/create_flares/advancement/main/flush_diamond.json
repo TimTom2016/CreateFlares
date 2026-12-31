@@ -1,0 +1,26 @@
+{
+  "parent": "create_flares:main/flush_item",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond"
+    },
+    "title": {
+      "translate": "advancement.create_flares.flush_diamond"
+    },
+    "description": {
+      "translate": "advancement.create_flares.flush_diamond.desc"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "create_flares:item_flushed",
+      "conditions": {
+        "item": {
+          "items": "minecraft:diamond"
+        }
+      }
+    }
+  }
+}

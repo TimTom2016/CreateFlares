@@ -1,0 +1,27 @@
+{
+  "parent": "create_flares:main/redstone_valve",
+  "display": {
+    "icon": {
+      "id": "create_flares:gravity_well"
+    },
+    "title": {
+      "translate": "advancement.create_flares.gravity_well"
+    },
+    "description": {
+      "translate": "advancement.create_flares.gravity_well.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_flares:gravity_well"
+          }
+        ]
+      }
+    }
+  }
+}

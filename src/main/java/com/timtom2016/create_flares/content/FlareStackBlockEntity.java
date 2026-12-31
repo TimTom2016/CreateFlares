@@ -4,6 +4,7 @@ import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
+import com.timtom2016.create_flares.AdvancementHelper;
 import com.timtom2016.create_flares.Config;
 import com.timtom2016.create_flares.CreateFlares;
 import com.timtom2016.create_flares.ModTags;
@@ -14,11 +15,13 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.Nullable;
 
@@ -53,6 +56,8 @@ public class FlareStackBlockEntity extends SmartBlockEntity implements IHaveGogg
         super.lazyTick();
         if (level != null && (!level.isClientSide || isVirtual()) && isBurning()) {
             FluidStack drained = tank.getPrimaryHandler().drain(Config.BURN_PER_TICK.get() * BURN_INTERVAL, IFluidHandler.FluidAction.EXECUTE);
+            ItemStack bucket = FluidUtil.getFilledBucket(drained);
+            AdvancementHelper.forNearbyPlayers(level, worldPosition, player -> CreateFlares.FLUID_BURNED.get().trigger(player, bucket));
             SootCollectorBlockEntity collector = getSootCollector();
             if (collector != null && !level.isClientSide)
                 collector.addSoot(drained.getAmount());

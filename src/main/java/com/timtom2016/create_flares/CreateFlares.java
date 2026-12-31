@@ -10,6 +10,9 @@ import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.entry.RegistryEntry;
+import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.advancements.critereon.ConsumeItemTrigger;
+import net.minecraft.advancements.critereon.PlayerTrigger;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -184,6 +187,14 @@ public class CreateFlares {
 
     public static final RegistryEntry<SoundEvent, SoundEvent> GRAVITY_WELL_FULL = REGISTRATE.simple("gravity_well_full", Registries.SOUND_EVENT,
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MODID, "gravity_well_full")));
+
+    public static final RegistryEntry<CriterionTrigger<?>, ConsumeItemTrigger> ITEM_FLUSHED = REGISTRATE.simple("item_flushed", Registries.TRIGGER_TYPE, ConsumeItemTrigger::new);
+
+    public static final RegistryEntry<CriterionTrigger<?>, ConsumeItemTrigger> FLUID_BURNED = REGISTRATE.simple("fluid_burned", Registries.TRIGGER_TYPE, ConsumeItemTrigger::new);
+
+    public static final RegistryEntry<CriterionTrigger<?>, PlayerTrigger> FLUID_EVAPORATED = REGISTRATE.simple("fluid_evaporated", Registries.TRIGGER_TYPE, PlayerTrigger::new);
+
+    public static final RegistryEntry<CriterionTrigger<?>, PlayerTrigger> GRAVITY_WELL_FILLED = REGISTRATE.simple("gravity_well_filled", Registries.TRIGGER_TYPE, PlayerTrigger::new);
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.

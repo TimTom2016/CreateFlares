@@ -1,0 +1,27 @@
+{
+  "parent": "create_flares:main/burn_fluid",
+  "display": {
+    "icon": {
+      "id": "create_flares:soot"
+    },
+    "title": {
+      "translate": "advancement.create_flares.soot"
+    },
+    "description": {
+      "translate": "advancement.create_flares.soot.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_flares:soot"
+          }
+        ]
+      }
+    }
+  }
+}

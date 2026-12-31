@@ -1,0 +1,90 @@
+{
+  "parent": "create_flares:main/root",
+  "display": {
+    "icon": {
+      "id": "create_flares:residue_tray"
+    },
+    "title": {
+      "translate": "advancement.create_flares.all_machines"
+    },
+    "description": {
+      "translate": "advancement.create_flares.all_machines.desc"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "flarestack": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_flares:flarestack"
+          }
+        ]
+      }
+    },
+    "flusher": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_flares:flusher"
+          }
+        ]
+      }
+    },
+    "redstone_valve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_flares:redstone_valve"
+          }
+        ]
+      }
+    },
+    "gravity_well": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_flares:gravity_well"
+          }
+        ]
+      }
+    },
+    "evaporator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_flares:evaporator"
+          }
+        ]
+      }
+    },
+    "residue_tray": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_flares:residue_tray"
+          }
+        ]
+      }
+    },
+    "soot_collector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create_flares:soot_collector"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}
